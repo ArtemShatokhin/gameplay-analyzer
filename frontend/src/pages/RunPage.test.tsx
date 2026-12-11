@@ -1,8 +1,8 @@
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { beforeEach, expect, test } from "vitest";
+import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { beforeEach, expect, test, vi } from "vitest";
 import type { RunTab } from "../router";
 import { mockApi, renderWithQueries, sent } from "../test/helpers";
-import { RunPage } from "./RunPage";
+import { ONE_COLUMN, RunPage } from "./RunPage";
 
 const failedJob = {
   id: "j1",
@@ -169,6 +169,30 @@ test("retrying a failed run asks the API to resume it without the injected fault
   expect(await sent(fetchMock, "POST", "/api/jobs/j1/retry")[0].json()).toEqual({ fail_steps: {} });
   expect(await screen.findByText("Queued")).toBeTruthy();
   expect(screen.queryByText(/failure demo/)).toBeNull();
+});
+
+test("the run's views sit in the head beside the title, and under the timeline when the page is one column", async () => {
+  const follows = (a: Node, b: Node) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  show();
+  let views = await screen.findByRole("navigation", { name: "Run views" });
+  expect(follows(views, screen.getByRole("region", { name: "Player" }))).toBe(true);
+  cleanup();
+
+  // One column (a phone or a narrow window): the views come after the recording and its timeline, by the panel.
+  vi.stubGlobal("matchMedia", (media: string) => ({
+    media,
+    matches: media === ONE_COLUMN,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+  try {
+    show();
+    views = await screen.findByRole("navigation", { name: "Run views" });
+    expect(follows(screen.getByRole("region", { name: "Timeline" }), views)).toBe(true);
+    expect(screen.getAllByRole("navigation", { name: "Run views" })).toHaveLength(1);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 
 test("the timeline zooms in and out with its buttons and the + and - keys", async () => {

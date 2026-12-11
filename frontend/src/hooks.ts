@@ -16,6 +16,21 @@ export function useWidth(ref: RefObject<HTMLElement | null>): number {
   return width;
 }
 
+/** Whether the window matches a media query, kept current as it's resized. False where there's no matchMedia (tests). */
+export function useMedia(query: string): boolean {
+  const matches = () => typeof window.matchMedia === "function" && window.matchMedia(query).matches;
+  const [on, setOn] = useState(matches);
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const list = window.matchMedia(query);
+    const change = () => setOn(list.matches);
+    change();
+    list.addEventListener("change", change);
+    return () => list.removeEventListener("change", change);
+  }, [query]);
+  return on;
+}
+
 /** A URL to show a file picked on this page, released when the file changes or the component goes. */
 export function useObjectUrl(file: File | undefined): string | undefined {
   const [url, setUrl] = useState<string>();

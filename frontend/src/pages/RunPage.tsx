@@ -13,6 +13,7 @@ import { RolesPanel } from "../components/Roles";
 import { StepsPanel } from "../components/Steps";
 import { Timeline } from "../components/Timeline";
 import { clock, isActive, money, runCost, shortId, when, words } from "../format";
+import { useMedia } from "../hooks";
 import { href, type RunTab } from "../router";
 import { STATUS_WORD } from "../runs";
 import { asTheyStand, recordingLength } from "../sections";
@@ -20,6 +21,10 @@ import { useStepTitle } from "../steps";
 
 /** With no tab named, the page shows the steps while the run is active and the findings once it's done. */
 type Props = { jobId: string; tab?: RunTab; role?: string };
+
+/** The width at which the run page becomes one column (run.css): the views then move from the head to under the
+ *  timeline, next to the panel they switch. */
+export const ONE_COLUMN = "(max-width: 1180px)";
 
 /** A run: the recording and its timeline on the left; findings, role breakdowns, steps or the chat on the right. The
  *  chat can expand over the left column, up to the navigation. */
@@ -46,6 +51,7 @@ export function RunPage({ jobId, tab, role }: Props) {
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [frame, setFrame] = useState<FrameRef | null>(null);
   const [wide, setWide] = useState(false);
+  const oneColumn = useMedia(ONE_COLUMN);
   // Expanded is the chat's; another view, or the chat opened again later, starts collapsed.
   useEffect(() => {
     if (tab !== "chat") setWide(false);
@@ -94,6 +100,25 @@ export function RunPage({ jobId, tab, role }: Props) {
     { id: "chat", word: "Chat" },
   ];
 
+  const views = (
+    <nav className="segmented" aria-label="Run views">
+      {tabs.map(({ id, word, count }) => (
+        <a
+          key={id}
+          className="tab"
+          data-text={word}
+          href={href.run(jobId, id, id === "roles" ? role : undefined)}
+          aria-current={view === id ? "page" : undefined}
+        >
+          <span>
+            {word}
+            {count !== undefined && <span className="count">{count}</span>}
+          </span>
+        </a>
+      ))}
+    </nav>
+  );
+
   return (
     <div className="page">
       <header className="page-head">
@@ -117,22 +142,7 @@ export function RunPage({ jobId, tab, role }: Props) {
             </span>
           </p>
         </div>
-        <nav className="segmented" aria-label="Run views">
-          {tabs.map(({ id, word, count }) => (
-            <a
-              key={id}
-              className="tab"
-              data-text={word}
-              href={href.run(jobId, id, id === "roles" ? role : undefined)}
-              aria-current={view === id ? "page" : undefined}
-            >
-              <span>
-                {word}
-                {count !== undefined && <span className="count">{count}</span>}
-              </span>
-            </a>
-          ))}
-        </nav>
+        {!oneColumn && views}
       </header>
 
       <div className={`run-grid${wide && view === "chat" ? " wide" : ""}`}>
@@ -191,6 +201,7 @@ export function RunPage({ jobId, tab, role }: Props) {
         </div>
 
         <div className="run-side">
+          {oneColumn && views}
           {view === "findings" && (
             <FindingsPanel
               findings={found}

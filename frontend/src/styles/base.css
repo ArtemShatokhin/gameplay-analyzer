@@ -162,7 +162,10 @@ abbr {
 .num {
   font-variant-numeric: tabular-nums;
 }
-.label {
+/* Small mono capitals: labels, table headers, and a stacked table's cell labels on a phone. */
+.label,
+.table th,
+.table td[data-label]::before {
   font: 500 0.6875rem/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;

@@ -219,11 +219,7 @@
 .table th {
   padding: 14px 18px 8px;
   text-align: left;
-  font: 500 0.6875rem/1 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   white-space: nowrap;
-  color: var(--muted);
 }
 .table td {
   padding: 11px 18px;
@@ -854,7 +850,9 @@
   font: 500 0.875rem/1.3 var(--mono);
   font-variant-numeric: tabular-nums;
 }
+/* Positioned, so a hidden header cell (position: absolute) stays inside the scroll box instead of widening the page. */
 .scroll-x {
+  position: relative;
   overflow-x: auto;
 }
 .cost-note {
@@ -915,7 +913,7 @@
 .per-step td:first-child {
   white-space: normal;
 }
-/* The runs table scrolls sideways on a phone, so the file name keeps room to be read instead of shrinking away. */
+/* Where the runs table scrolls sideways, the file name keeps room to be read instead of shrinking away. */
 .costs-table .name-cell {
   min-width: 220px;
 }
@@ -925,8 +923,92 @@
   }
 }
 @media (max-width: 720px) {
+  /* Tables that stack on a narrow screen: each row a small layout of its own, the header hidden, and the row's link
+     covering the whole row (its own buttons and links stay above it). */
+  .table.stack > thead {
+    display: none;
+  }
+  .table.stack,
+  .table.stack > tbody {
+    display: block;
+  }
+  .table.stack > tbody > tr {
+    position: relative;
+    padding: 12px 16px;
+    border-top: 1px solid var(--hairline);
+  }
+  .table.stack > tbody > tr > td {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  .table.stack .name-cell {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+  .table.stack .row-link[href]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .table.stack button,
+  .table.stack .row-actions,
+  .table.stack td a:not(.row-link) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Recordings: the name on its own line; under it the length (in line with the name, past the film glyph), the
+     state, and the buttons at the right, which move to a line of their own when there's no room. */
+  .table.recordings > tbody > tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .recordings .name-cell {
+    flex: 1 0 100%;
+  }
+  .table.recordings .length-cell {
+    padding-left: 40px;
+  }
+  .recordings .actions-cell {
+    margin-left: auto;
+  }
+
+  /* Costs runs: the name and Details on the first line, then the figures as labelled pairs in three columns. */
+  /* A run's details take the row's width; the table by model (seven columns) scrolls sideways inside it. */
+  .table.costs-table > tbody > .cost-detail,
+  .table.costs-table > tbody > .cost-detail > td {
+    display: block;
+  }
+  .table.costs-table > tbody > tr:not(.cost-detail) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+  .costs-table .name-cell {
+    grid-column: 1 / 3;
+    align-self: center;
+  }
+  .costs-table .more-cell {
+    grid-area: 1 / 3;
+    justify-self: end;
+    align-self: center;
+  }
+  .costs-table td[data-label] {
+    white-space: normal;
+  }
+  .costs-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+  }
+
   .cost-breakdown {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   /* On a phone the step and its figure fill the width; the bar beside them has no room. */
   .per-step .bar-cell,

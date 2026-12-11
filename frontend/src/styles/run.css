@@ -1116,6 +1116,11 @@
   .run-side {
     position: static;
     max-height: none;
+    gap: 12px;
+  }
+  /* The views, under the timeline, at the head of the panel they switch. */
+  .run-side > .segmented {
+    align-self: flex-start;
   }
   .chat {
     max-height: 85vh;
@@ -1129,6 +1134,15 @@
 @media (max-width: 560px) {
   .finding {
     grid-template-columns: 76px minmax(0, 1fr);
+  }
+  /* On a phone the views span the column, the room left shared between the tabs. */
+  .run-side > .segmented {
+    align-self: stretch;
+    display: flex;
+  }
+  .run-side > .segmented .tab {
+    flex: 1 1 auto;
+    padding-inline: 8px;
   }
 }
 @media (max-width: 860px) {

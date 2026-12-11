@@ -24,6 +24,10 @@ const inRunOrder = (slots: string[], order: string[]) => [
   ...slots.filter((s) => !order.includes(s)),
 ];
 
+/** The runs table's column names: its header, and on a phone, where the rows stack and the header is hidden, each
+ *  value's label. */
+const COL = { game: "Game", length: "Length", date: "Date", cost: "Cost", hour: "Per hour", chat: "Chat" };
+
 /** Costs: the cost per hour of video the brief asks for, the money spent, the average per step, and every run by step
  *  and model. Model calls only: hosting and storage are not counted. */
 export function CostsPage() {
@@ -152,16 +156,16 @@ export function CostsPage() {
           </div>
         ) : (
           <div className="scroll-x">
-            <table className="table costs-table" aria-labelledby="runs-head">
+            <table className="table stack costs-table" aria-labelledby="runs-head">
               <thead>
                 <tr>
                   <th>Recording</th>
-                  <th>Game</th>
-                  <th className="right">Length</th>
-                  <th>Date</th>
-                  <th className="right">Cost</th>
-                  <th className="right">Per hour</th>
-                  <th className="right">Chat</th>
+                  <th>{COL.game}</th>
+                  <th className="right">{COL.length}</th>
+                  <th>{COL.date}</th>
+                  <th className="right">{COL.cost}</th>
+                  <th className="right">{COL.hour}</th>
+                  <th className="right">{COL.chat}</th>
                   <th className="visually-hidden">Details</th>
                 </tr>
               </thead>
@@ -181,25 +185,33 @@ export function CostsPage() {
                             )}
                           </a>
                         </td>
-                        <td>
+                        <td data-label={COL.game}>
                           {run.game_id ? (
                             <a href={href.game(run.game_id)}>{run.game_name}</a>
                           ) : (
                             <span className="muted">No game</span>
                           )}
                         </td>
-                        <td className="right mono">{run.duration ? clock(run.duration) : ""}</td>
-                        <td className="mono muted">{when(run.created_at)}</td>
-                        <td className="right num">{money(run.cost_usd)}</td>
-                        <td className="right num">
+                        <td className="right mono" data-label={COL.length}>
+                          {run.duration ? clock(run.duration) : ""}
+                        </td>
+                        <td className="mono muted" data-label={COL.date}>
+                          {when(run.created_at)}
+                        </td>
+                        <td className="right num" data-label={COL.cost}>
+                          {money(run.cost_usd)}
+                        </td>
+                        <td className="right num" data-label={COL.hour}>
                           {run.cost_per_hour_usd != null ? (
                             money(run.cost_per_hour_usd)
                           ) : (
                             <span className="muted">Not counted</span>
                           )}
                         </td>
-                        <td className="right num">{money(run.chat_usd)}</td>
-                        <td className="right">
+                        <td className="right num" data-label={COL.chat}>
+                          {money(run.chat_usd)}
+                        </td>
+                        <td className="right more-cell">
                           <button
                             className="btn small ghost"
                             aria-expanded={expanded}
@@ -255,32 +267,34 @@ function RunBreakdown({ run, title, order }: { run: RunCost; title: (slot: strin
         {run.models.length === 0 ? (
           <p className="muted">No model calls: this run’s steps didn’t call a model.</p>
         ) : (
-          <table className="table models">
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th className="right">Requests</th>
-                <th className="right">Input tokens</th>
-                <th className="right">Output tokens</th>
-                <th className="right">Cache writes</th>
-                <th className="right">Cache reads</th>
-                <th className="right">Cost</th>
-              </tr>
-            </thead>
-            <tbody>
-              {run.models.map((m) => (
-                <tr key={m.model}>
-                  <td className="mono">{m.model}</td>
-                  <td className="right num">{count(m.requests)}</td>
-                  <td className="right num">{count(m.input_tokens)}</td>
-                  <td className="right num">{count(m.output_tokens)}</td>
-                  <td className="right num">{count(m.cache_creation_input_tokens)}</td>
-                  <td className="right num">{count(m.cache_read_input_tokens)}</td>
-                  <td className="right num">{money(m.cost_usd)}</td>
+          <div className="scroll-x">
+            <table className="table models">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th className="right">Requests</th>
+                  <th className="right">Input tokens</th>
+                  <th className="right">Output tokens</th>
+                  <th className="right">Cache writes</th>
+                  <th className="right">Cache reads</th>
+                  <th className="right">Cost</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {run.models.map((m) => (
+                  <tr key={m.model}>
+                    <td className="mono">{m.model}</td>
+                    <td className="right num">{count(m.requests)}</td>
+                    <td className="right num">{count(m.input_tokens)}</td>
+                    <td className="right num">{count(m.output_tokens)}</td>
+                    <td className="right num">{count(m.cache_creation_input_tokens)}</td>
+                    <td className="right num">{count(m.cache_read_input_tokens)}</td>
+                    <td className="right num">{money(m.cost_usd)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
       <a className="btn small" href={href.run(run.job_id, "steps")}>

@@ -51,7 +51,7 @@ export function RecordingsTable({ recordings, jobs, onAnalyse, games }: Props) {
   const [deleting, setDeleting] = useState<Recording>();
   return (
     <>
-      <table className="table">
+      <table className="table stack recordings">
         <thead>
           <tr>
             <th>Recording</th>
@@ -82,13 +82,13 @@ export function RecordingsTable({ recordings, jobs, onAnalyse, games }: Props) {
                   </span>
                 )}
               </td>
-              <td className="right mono">
+              <td className="right mono length-cell">
                 <Length recording={r} />
               </td>
-              <td>
+              <td className="state-cell">
                 <RunBadge run={r.latest_run} job={jobs?.find((j) => j.id === r.latest_run?.id)} />
               </td>
-              <td className="right">
+              <td className="right actions-cell">
                 <span className="row-actions">
                   {games && <MoveToGame recording={r} games={games} />}
                   {!r.latest_run && (

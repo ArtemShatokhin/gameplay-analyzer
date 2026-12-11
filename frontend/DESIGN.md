@@ -59,11 +59,16 @@ Routes marked **new** do not exist yet; their final shape is settled in `backend
 Data: **new** games list with search and counts, create a game, a game's recordings with each one's latest run;
 **new** three-step upload; `POST /jobs`, `GET /plugins` (exist).
 
+- On a phone (720 px and under) each recording is a stacked row: the name on a line of its own, then the length,
+  the state and the buttons. A tap anywhere on the row opens its run, as the wide name cell does on a desktop.
+
 ## 2. Run page: video and findings
 - **Video player** with normal controls (play, pause, seek, speed), and buttons to step to the previous or next key
   frame. No sentence explaining them: obvious controls get no written explanation.
 - The player box has a fixed height; any recording, portrait phone captures included, is letterboxed inside it,
   never cropped.
+- The views (Findings, Reports, Steps, Chat) sit in the head beside the title. When the page is one column (1180 px
+  and under) they move under the timeline, at the head of the panel they switch; on a phone they span the width.
 - **Timeline** under the player (redone: the earlier dot matrix with key-frame columns was unreadable): a key
   ("Findings per minute", the section types present, and "Parts" when the run has named parts), then up to three rows
   on one time axis.
@@ -167,6 +172,9 @@ step, cost written as it is spent, the analysis agent's actions, frames by step.
 - **Cost per hour of video**, the figure the brief asks for.
 - A table of runs: game, recording, length, date, cost, cost per hour. Expanding a run shows each step and each
   model (requests, tokens, cost).
+- On a phone (720 px and under) each run is a stacked row: the name and Details, then Game, Length and Date, then
+  Cost, Per hour and Chat, each value with its label. A run's table by model scrolls sideways in its own box; nothing
+  widens the page.
 - Per step across runs: the average cost per hour of video.
 - A note on what is not counted: hosting and storage.
 
