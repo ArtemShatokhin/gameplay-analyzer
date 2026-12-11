@@ -1,0 +1,22 @@
+[project]
+name = "gameplay-heatmap"
+version = "0.1.0"
+description = "Heatmap step: activity maps and event trigger"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gameplay-core",
+    "gameplay-media",
+    "numpy>=2",
+    "scikit-image>=0.26",
+]
+
+[build-system]
+requires = ["hatchling>=1.33"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gameplay_heatmap"]
+
+[project.entry-points."gameplay_analyzer.steps"]
+"heatmap.stub" = "gameplay_heatmap.stub:StubHeatmap"
+"heatmap.lasting" = "gameplay_heatmap.lasting:LastingHeatmap"

@@ -1,0 +1,90 @@
+[project]
+name = "gameplay-analyzer"
+version = "0.1.0"
+description = "Workspace root: gameplay recordings to findings for five game-studio roles"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gameplay-core",
+    "gameplay-media",
+    "gameplay-ingest",
+    "gameplay-sampling",
+    "gameplay-first-pass",
+    "gameplay-heatmap",
+    "gameplay-segments",
+    "gameplay-default-set",
+    "gameplay-agent-kit",
+    "gameplay-analysis",
+    "gameplay-proof-check",
+    "gameplay-pipeline",
+    "gameplay-db",
+    "gameplay-worker",
+    "gameplay-api",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "backend/core",
+    "backend/media",
+    "backend/steps/preprocessing/ingest",
+    "backend/steps/preprocessing/sampling",
+    "backend/steps/preprocessing/first_pass",
+    "backend/steps/preprocessing/heatmap",
+    "backend/steps/preprocessing/segments",
+    "backend/steps/preprocessing/default_set",
+    "backend/steps/agent_kit",
+    "backend/steps/analysis",
+    "backend/steps/review/proof_check",
+    "backend/pipeline",
+    "backend/chat",
+    "backend/db",
+    "backend/worker",
+    "backend/api",
+    "evals",
+]
+
+[tool.uv.sources]
+gameplay-core = { workspace = true }
+gameplay-media = { workspace = true }
+gameplay-ingest = { workspace = true }
+gameplay-sampling = { workspace = true }
+gameplay-first-pass = { workspace = true }
+gameplay-heatmap = { workspace = true }
+gameplay-segments = { workspace = true }
+gameplay-default-set = { workspace = true }
+gameplay-agent-kit = { workspace = true }
+gameplay-analysis = { workspace = true }
+gameplay-proof-check = { workspace = true }
+gameplay-pipeline = { workspace = true }
+gameplay-chat = { workspace = true }
+gameplay-db = { workspace = true }
+gameplay-worker = { workspace = true }
+gameplay-api = { workspace = true }
+gameplay-evals = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=9.2", "ruff>=0.17", "mypy>=2.4", "httpx>=0.29"]
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib", "-m", "not integration and not paid"]
+markers = [
+    "integration: needs Postgres and MinIO from deploy/docker-compose.yml",
+    "paid: calls a real model API and costs money",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["gameplay_*"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true

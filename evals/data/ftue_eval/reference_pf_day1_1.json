@@ -1,0 +1,219 @@
+{
+  "about": "Known items of Pixel Flow Day 1 #1 for recall scoring (entry 89). From the hand labels (fixtures/pf_day1_1_keyframes/labels.csv, entry 51), the first-pass ad sections after the no-menu rule (entry 82), the 12 known popups (entries 43-44), and Claude's reading of the labelled frames by eye on 2026-12-09. Times in seconds.",
+  "levels": {
+    "note": "Levels 1-28 each completed once, no fails labelled. Reward 40 coins each; from level 10 the result screen also offers 80 for watching an ad (never taken: the balance before each result rises by exactly 40). Coin balance before level N's reward = 1000 + 40*(N-1); 2080 before level 28. Level 24's result card is purple.",
+    "completed_at": {
+      "1": 94.51,
+      "2": 130.52,
+      "3": 178.51,
+      "4": 220.53,
+      "5": 287.01,
+      "6": 331.53,
+      "7": 393.51,
+      "8": 506.53,
+      "9": 632.01,
+      "10": 809.51,
+      "11": 912.53,
+      "12": 1001.03,
+      "13": 1172.01,
+      "14": 1225.0,
+      "15": 1358.02,
+      "16": 1465.54,
+      "17": 1644.52,
+      "18": 1721.03,
+      "19": 1850.53,
+      "20": 1981.52,
+      "21": 2189.52,
+      "22": 2417.52,
+      "23": 2656.52,
+      "24": 2961.54,
+      "25": 3158.02,
+      "26": 3388.51,
+      "27": 3712.03,
+      "28": 3899.03
+    }
+  },
+  "ads": [
+    [
+      1856.5,
+      1893.5
+    ],
+    [
+      1984.5,
+      2019.5
+    ],
+    [
+      2196.0,
+      2222.5
+    ],
+    [
+      2422.5,
+      2459.5
+    ],
+    [
+      2663.5,
+      2759.0
+    ],
+    [
+      2966.5,
+      3042.5
+    ],
+    [
+      3160.5,
+      3240.5
+    ],
+    [
+      3391.0,
+      3469.5
+    ],
+    [
+      3722.5,
+      3756.0
+    ],
+    [
+      3902.5,
+      3931.0
+    ]
+  ],
+  "ads_note": "Each starts right after a level result (levels 19-28): interstitials shown by the game. First ad at 1856.5 (30:56).",
+  "offers": [
+    {
+      "t": 1896.53,
+      "what": "NO ADS offer, USD 7.99 (remove ads, play offline, keep optional ads for rewards), right after the first ad"
+    },
+    {
+      "t": 1905.01,
+      "what": "NO ADS offer, USD 7.99, again (31:45), during the shop visit from 1906.5"
+    },
+    {
+      "t": 2475.0,
+      "what": "NO ADS offer, USD 7.99 (41:15), after the ad at 2422.5-2459.5"
+    }
+  ],
+  "shop_visits": [
+    63.03,
+    73.54,
+    236.51,
+    412.52,
+    1009.5,
+    1473.5,
+    1906.53,
+    2025.53,
+    2477.03,
+    2773.02,
+    3049.52,
+    3937.53
+  ],
+  "shop_prices": "Gold packs: 1,000 for USD 1.99; 5,000 for 7.99; 10,000 for 14.99; 25,000 for 28.99; 50,000 for 54.99; 100,000 for 99.99",
+  "unlocks": [
+    {
+      "t": 344.02,
+      "what": "Add Tray (add an extra tray to the conveyor), CLAIM"
+    },
+    {
+      "t": 402.02,
+      "what": "Surprise Pig unlocked (pig with hidden features), shown in level 8"
+    },
+    {
+      "t": 417.52,
+      "what": "New Feature screen (a piggy with a question mark)"
+    },
+    {
+      "t": 928.04,
+      "what": "Hand booster (pick any pig or item in the queue), CLAIM"
+    },
+    {
+      "t": 1181.03,
+      "what": "New Feature screen"
+    },
+    {
+      "t": 1238.52,
+      "what": "Shuffle booster (shuffle the pigs in queues), CLAIM"
+    },
+    {
+      "t": 1658.03,
+      "what": "Daily Rewards window (7 days)"
+    },
+    {
+      "t": 1666.0,
+      "what": "Super Pig (select a color to shoot with super powers), CLAIM"
+    }
+  ],
+  "tutorials": [
+    {
+      "t": 79.01,
+      "what": "Pick a piggy and start clearing pixels! (hand pointer), level 1"
+    },
+    {
+      "t": 85.5,
+      "what": "The piggy has remaining ammo. You can use it! (ammo tip), level 1"
+    },
+    {
+      "t": 99.0,
+      "what": "Five piggies can travel on the conveyor at once! level 2"
+    },
+    {
+      "t": 930.54,
+      "what": "Tap your powerup! (hand booster), level 12"
+    },
+    {
+      "t": 1670.02,
+      "what": "Super Pig: select a color to shoot with super powers, level 18"
+    }
+  ],
+  "map_tooltips": [
+    {
+      "t": 70.31,
+      "what": "Reach Level 71 to unlock Fire Quest!"
+    },
+    {
+      "t": 71.72,
+      "what": "Reach Level 36 to unlock Pixel Pass! (about 0.3 s)"
+    },
+    {
+      "t": 72.12,
+      "what": "Reach Level 18 to unlock Daily Rewards!"
+    },
+    {
+      "t": 73.03,
+      "what": "Reach Level 76 to unlock Medal Rush!"
+    },
+    {
+      "t": 410.13,
+      "what": "Daily Rewards tooltip at 6:50"
+    }
+  ],
+  "dialogs": [
+    {
+      "t": 11.52,
+      "what": "Privacy policy consent (Continue)"
+    },
+    {
+      "t": 41.3,
+      "what": "Are you sure? (username confirm), on screen about 41.3-43.3"
+    },
+    {
+      "t": 831.03,
+      "what": "Google Play rating prompt (stars, Not now / Submit)"
+    },
+    {
+      "t": 1231.02,
+      "what": "Notification permission prompt (Allow Pixel Flow to send you notifications? Allow / Don't allow), after the Level 14 reward. Added in entry 98: both options found it, confirmed on the frame at 1233"
+    },
+    {
+      "t": 1376.53,
+      "what": "Notification permission prompt again, after the Level 15 reward. Added in entry 98: both options found it, confirmed on the frame at 1377"
+    }
+  ],
+  "other_screens": {
+    "profile": [
+      30.5,
+      58.5
+    ],
+    "settings": [
+      67.52,
+      229.01,
+      404.52
+    ]
+  }
+}

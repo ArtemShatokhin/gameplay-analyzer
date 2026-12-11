@@ -1,0 +1,936 @@
+/* App shell: a frosted sidebar beside the page, as in the reference dashboard. */
+.shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 14px;
+  min-height: 100vh;
+  padding: 14px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: calc(100vh - 28px);
+  padding: 14px 12px;
+  overflow-y: auto;
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px;
+  text-decoration: none;
+}
+/* Sensor Tower's icon, in its logo's black, on the page as the logo has it: no tile behind it. */
+.brand-mark {
+  display: grid;
+  flex: none;
+  color: var(--ink);
+}
+.brand-name {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.brand-sub {
+  display: block;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-group > .label {
+  padding: 0 8px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 9px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
+}
+.nav-item:hover {
+  background: rgb(255 255 255 / 0.5);
+  color: var(--text);
+}
+.nav-item[aria-current="page"] {
+  color: var(--text);
+  font-weight: 550;
+  background: #f3f4f6;
+  box-shadow: var(--shadow-control);
+}
+.nav-item > svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.nav-item > .text {
+  flex: 1;
+  min-width: 0;
+}
+.nav-item .count {
+  font: 500 0.75rem/1 var(--mono);
+  color: var(--muted);
+}
+.nav-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0 0 4px 17px;
+  padding-left: 10px;
+  border-left: 1px solid var(--hairline-strong);
+  list-style: none;
+}
+.nav-sub .nav-item {
+  min-height: 28px;
+  font-size: 0.8125rem;
+}
+.dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sec-loading);
+}
+.dot.running {
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgb(197 222 80 / 0.35);
+}
+.dot.queued {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--muted);
+}
+.dot.failed,
+.dot.budget {
+  background: var(--bad);
+}
+.dot.succeeded {
+  background: var(--ok);
+}
+.sidebar-foot {
+  margin-top: auto;
+  padding: 0 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Page frame. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 8px 6px 40px;
+}
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 4px 4px 6px;
+}
+.page-head > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.page-title {
+  display: flex;
+  min-width: 0;
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.page-sub {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.page-sub .sep {
+  margin: 0 6px;
+  opacity: 0.5;
+}
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Insight bar: one sentence about what needs attention and the action that answers it. */
+.insight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 10px 10px 14px;
+  border-radius: var(--r-well);
+  background: var(--well);
+}
+.insight > .glyph {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: #f4f5f6;
+  background: var(--ink);
+}
+.insight.bad > .glyph {
+  background: var(--bad);
+}
+.insight > p {
+  flex: 1;
+  min-width: 220px;
+  color: var(--text-2);
+}
+.insight > p b {
+  color: var(--text);
+  font-weight: 600;
+}
+.insight .actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Games page. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  padding: 14px 18px 8px;
+  text-align: left;
+  font: 500 0.6875rem/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.table td {
+  padding: 11px 18px;
+  white-space: nowrap;
+  border-top: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+.table tbody tr {
+  transition: background-color 160ms var(--ease);
+}
+.table tbody tr:hover {
+  background: rgb(255 255 255 / 0.6);
+}
+.table .row-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 550;
+  text-decoration: none;
+}
+.table .row-link:hover .fname {
+  text-decoration: underline;
+}
+.table .right {
+  text-align: right;
+}
+.rec-glyph {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--text-2);
+  background: var(--well);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 18px 24px;
+  color: var(--muted);
+}
+.empty strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Forms: the upload and analyse dialogs. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 640px;
+  padding: 20px;
+}
+.form h2 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.form select,
+.form input[type="file"],
+.select,
+.text-input {
+  font: inherit;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+.progress-row progress {
+  flex: 1 1 auto;
+  min-width: 0;
+  accent-color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .sidebar .nav-group.live,
+  .sidebar .nav-group.recordings,
+  .sidebar-foot {
+    display: none;
+  }
+  .sidebar .search {
+    flex: 1;
+    min-width: 160px;
+  }
+  .sidebar .nav-group.main {
+    flex-direction: row;
+  }
+}
+
+/* Dialogs share one frame: the frame viewer, the upload and "Analyse this recording?". */
+.modal {
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+}
+.modal::backdrop {
+  background: rgb(20 22 26 / 0.45);
+  backdrop-filter: blur(3px);
+}
+.form-dialog {
+  width: min(560px, 94vw);
+  padding: 0;
+}
+.form-dialog .form {
+  max-width: none;
+  padding: 22px;
+}
+.form-dialog .head-actions {
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+.dialog-file {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  font-weight: 550;
+}
+/* File pickers drawn as drop targets (FileDrop): a click or a dropped file. Their children let the drag through, so
+   moving over them doesn't end it. */
+.form .file-drop {
+  border: 1.5px dashed var(--hairline-strong);
+  border-radius: var(--r-card);
+  background: var(--well);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    border-color 160ms var(--ease),
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+.file-drop > :not(input) {
+  pointer-events: none;
+}
+.form .file-drop:hover {
+  border-color: rgb(20 22 26 / 0.3);
+  background: var(--raised);
+  color: var(--text);
+}
+.form .file-drop.over {
+  border-color: var(--ink);
+  background: var(--accent-wash);
+  color: var(--text);
+}
+.form .file-drop:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.form .file-drop:has(input:disabled) {
+  cursor: default;
+}
+
+/* Upload a recording: empty, the drop target with its line; picked, the file's row with its size, then the upload's
+   progress in its place. */
+.form .recording-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 18px;
+  text-align: center;
+}
+.form .recording-drop.has-file {
+  flex-direction: row;
+  gap: 12px;
+  padding: 12px 12px 12px 14px;
+  border-style: solid;
+  border-color: var(--hairline);
+  background: var(--raised);
+  color: var(--text);
+  text-align: start;
+}
+.drop-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--text-2);
+  background: var(--raised);
+  box-shadow: var(--shadow-control);
+}
+.has-file .drop-thumb {
+  background: var(--well);
+  box-shadow: none;
+}
+.drop-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8125rem;
+}
+.drop-text b {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.drop-file {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.drop-file .mono {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.drop-change {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--raised);
+  box-shadow: var(--shadow-control);
+}
+
+/* The game field's list of games, under the field. The upload dialog lets it hang past its bottom edge instead of
+   scrolling inside the dialog. */
+.upload-dialog {
+  overflow: visible;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.combo {
+  position: relative;
+}
+.combo .text-input {
+  width: 100%;
+}
+.combo-list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  max-height: 240px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: var(--r-well);
+  background: var(--raised);
+  box-shadow: var(--shadow-float);
+}
+.combo-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: var(--r-small);
+  font-size: 0.875rem;
+  color: var(--text);
+  cursor: pointer;
+}
+.combo-list li.active {
+  background: var(--well);
+}
+.combo-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.combo-name b {
+  font-weight: 650;
+}
+.combo-list .mono {
+  flex: none;
+  font-size: 0.75rem;
+}
+
+/* Add a game: the icon tile beside the name. */
+.game-form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.icon-slot {
+  position: relative;
+}
+.form .icon-pick {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  width: 88px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.form .icon-pick.has-icon {
+  border: 0;
+  background: none;
+}
+.icon-pick img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.icon-remove {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--raised);
+  box-shadow: var(--shadow-control);
+  cursor: pointer;
+}
+.icon-remove:hover {
+  background: #fff;
+}
+.game-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.text-input.large {
+  padding: 10px 12px;
+  font-size: 0.9375rem;
+}
+.stage-list {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font-size: 0.8125rem;
+}
+.stage-list li::marker {
+  font: 500 0.75rem var(--mono);
+  color: var(--muted);
+}
+.stage-list b {
+  margin-right: 8px;
+  font-weight: 600;
+}
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.text-input {
+  padding: 8px 10px;
+  color: var(--text);
+}
+.text-input:focus-visible,
+.select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.select.small {
+  padding: 4px 6px;
+  font-size: 0.75rem;
+}
+
+/* Game cards: cover on top, name and counts below; the grid fills the column. */
+.games-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.game-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.game-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    box-shadow 160ms var(--ease),
+    transform 160ms var(--ease);
+}
+.game-card:hover {
+  box-shadow: var(--shadow-float);
+  transform: translateY(-1px);
+}
+.game-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.game-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+.game-name {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.game-counts {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.game-card-skeleton {
+  height: 260px;
+  border-radius: var(--r-card);
+}
+.cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--well);
+  color: var(--muted);
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover.small {
+  width: 72px;
+  flex: none;
+  border-radius: 12px;
+}
+.game-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.crumb:hover {
+  color: var(--text);
+}
+
+/* A recording's state: the pill, then the step it's on or when it finished and what it cost. */
+.badge-line {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 0.75rem;
+}
+.name-cell {
+  max-width: 0;
+  width: 100%;
+}
+.row-actions {
+  display: inline-flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+/* A row's menu: under its button, right-aligned. */
+.menu-anchor {
+  position: relative;
+  display: inline-flex;
+}
+.menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 140px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: var(--r-well);
+  background: var(--raised);
+  box-shadow: var(--shadow-float);
+}
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--r-small);
+  font: 500 0.8125rem/1.2 var(--sans);
+  text-align: start;
+  color: var(--text);
+  background: none;
+  cursor: pointer;
+}
+.menu button:hover,
+.menu button:focus-visible {
+  outline: none;
+  background: var(--well);
+}
+.menu button.danger {
+  color: var(--bad-text);
+}
+.menu button.danger:hover,
+.menu button.danger:focus-visible {
+  background: var(--bad-wash);
+}
+/* Renaming in the row: the name becomes a field where it stood. */
+.rename-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.rename-form .text-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 8px;
+  font-weight: 550;
+}
+.inline-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.text-input.small {
+  width: 150px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+}
+
+/* Costs. The totals card: the cost per hour as the one big figure, the other totals beside it. */
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px 14px;
+}
+.figure-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.figure {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.figure-value {
+  font-size: clamp(2.75rem, 1.5rem + 2.6vw, 4.25rem);
+  font-weight: 300;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+.figure-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 2px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 4px 22px;
+  margin: 0;
+}
+.stats dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.stats dd {
+  margin: 0;
+  font: 500 0.875rem/1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.scroll-x {
+  overflow-x: auto;
+}
+.cost-note {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.per-step .bar-cell {
+  width: 40%;
+}
+/* One series, one hue; the bar's end is rounded, its start sits on the cell's edge. */
+.value-bar {
+  display: block;
+  height: 8px;
+  border-radius: 0 4px 4px 0;
+  background: var(--ink);
+}
+.cost-detail td {
+  padding: 14px 18px 16px;
+  white-space: normal;
+  background: var(--well);
+}
+.cost-detail:hover {
+  background: none;
+}
+.cost-breakdown {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr);
+  gap: 16px 28px;
+  align-items: start;
+}
+.cost-breakdown h3 {
+  margin: 0 0 8px;
+}
+.cost-breakdown > a {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.cost-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+.cost-steps div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+}
+.cost-steps dd {
+  margin: 0;
+  font-family: var(--mono);
+}
+.table.models th,
+.table.models td {
+  padding: 6px 10px;
+}
+.per-step td:first-child {
+  white-space: normal;
+}
+/* The runs table scrolls sideways on a phone, so the file name keeps room to be read instead of shrinking away. */
+.costs-table .name-cell {
+  min-width: 220px;
+}
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+@media (max-width: 720px) {
+  .cost-breakdown {
+    grid-template-columns: 1fr;
+  }
+  /* On a phone the step and its figure fill the width; the bar beside them has no room. */
+  .per-step .bar-cell,
+  .per-step th:last-child {
+    display: none;
+  }
+}

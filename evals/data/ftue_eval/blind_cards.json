@@ -1,0 +1,4361 @@
+[
+ {
+  "card": "C001",
+  "role": "economy_designer",
+  "item": "balance_reading",
+  "t_start": 35.0,
+  "t_end": null,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Start state at first home screen: 5 lives (MAX) and 1000 coins",
+  "fields": [
+   {
+    "name": "lives",
+    "value": "5 MAX"
+   },
+   {
+    "name": "coins",
+    "value": "1000"
+   }
+  ],
+  "proof_t": 69.51
+ },
+ {
+  "card": "C002",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 1664.52,
+  "t_end": 1665.53,
+  "level": "18",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Title splash with Pixel Flow logo and Loading bar at 1664.52s, still loading as 'Loading...' at 1665.53s; the game is reloading after the Level 18 map visit, no economy value visible.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "Pixel Flow title splash with Loading"
+   },
+   {
+    "name": "readable_economy_value",
+    "value": "none"
+   }
+  ],
+  "proof_t": 1664.52
+ },
+ {
+  "card": "C003",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 1644.52,
+  "t_end": 1646.51,
+  "level": "17",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Level 17 completes: LEVEL 17 COMPLETED popup with trophy, Rewards panel showing a 40 gold coin, Continue button and a second button reading 80 with a bundle icon. No fail and no lives change visible; popup stays open through 1646.51s with no Continue tap and no coin fly-in yet.",
+  "fields": [
+   {
+    "name": "result",
+    "value": "completed (win)"
+   },
+   {
+    "name": "reward shown",
+    "value": "40 gold"
+   },
+   {
+    "name": "second button",
+    "value": "80 with bundle icon, unresolved"
+   }
+  ],
+  "proof_t": 1645.32
+ },
+ {
+  "card": "C004",
+  "role": "game_designer",
+  "item": "core_and_meta",
+  "t_start": 79.0,
+  "t_end": 97.0,
+  "level": "1",
+  "evidence": "inferred",
+  "confidence": 0.75,
+  "summary": "Core: tap piggies in the bottom queue to send them round a conveyor; each pig shoots its ammo number of same-coloured pixels into a pixel-art board; clear board = win. Meta: linear level map with milestone chests (L18 gift, L36 key, L71 chest, L76 medal pig) and coins; no base/building seen.",
+  "fields": [
+   {
+    "name": "core loop",
+    "value": "pick pig -> conveyor -> shoot -> clear pixels; queue 5 slots, conveyor cap 5->6"
+   },
+   {
+    "name": "meta",
+    "value": "level map, coins, milestone rewards, boosters, daily rewards"
+   }
+  ],
+  "proof_t": 80.53
+ },
+ {
+  "card": "C005",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 399.0,
+  "t_end": 402.0,
+  "level": "8",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Surprise Pig 'New Feature' screen at L8 ('Pig with hidden features!'); shown again on second L8 attempt after quitting",
+  "fields": [
+   {
+    "name": "type",
+    "value": "pig variant"
+   }
+  ],
+  "proof_t": 401.51
+ },
+ {
+  "card": "C006",
+  "role": "producer",
+  "item": "timer",
+  "t_start": 1910.0,
+  "t_end": 1916.0,
+  "level": "20",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Shop bundles each carry a lives-infinite duration: No Ads Bundle 1h, Small/Medium 2h, Ultra 6h",
+  "fields": [
+   {
+    "name": "No Ads Bundle",
+    "value": "1h"
+   },
+   {
+    "name": "Small",
+    "value": "2h"
+   },
+   {
+    "name": "Medium",
+    "value": "2h"
+   },
+   {
+    "name": "Ultra",
+    "value": "6h"
+   }
+  ],
+  "proof_t": 1912.11
+ },
+ {
+  "card": "C007",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 3160.52,
+  "t_end": 3221.0,
+  "level": "25",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Hero Wars ad video plays from about 3160s (black ad start) through 3180s with its own game footage (numbers 32, 11, 2, 90, 40, 10, 100); not Pixel Flow currency.",
+  "fields": [
+   {
+    "name": "ad",
+    "value": "Hero Wars: Alliance (video ad, Install button)"
+   },
+   {
+    "name": "pixel_flow_reward",
+    "value": "none visible"
+   }
+  ],
+  "proof_t": 3180.51
+ },
+ {
+  "card": "C008",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 809.5,
+  "t_end": 3899.0,
+  "level": "10",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Rewarded ad option: result-screen button '80 x2' (video icon) offers doubled level coins; present from L10 on every win; never used by this player",
+  "fields": [
+   {
+    "name": "type",
+    "value": "rewarded (optional)"
+   },
+   {
+    "name": "reward",
+    "value": "coins 40 -> 80"
+   },
+   {
+    "name": "used",
+    "value": "no"
+   }
+  ],
+  "proof_t": 809.51
+ },
+ {
+  "card": "C009",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 293.42,
+  "t_end": 312.73,
+  "level": "6",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Level 6 tray dropped to 4/5 (293.42s), 3/5 (294.32s) and 2/5 (297.40s, again 298.63s) while pigs queued on the track; play was never blocked and the tray refilled to 5/5 by 310s.",
+  "fields": [
+   {
+    "name": "tray_min",
+    "value": "2/5"
+   },
+   {
+    "name": "blocked",
+    "value": "no"
+   }
+  ],
+  "proof_t": 297.4
+ },
+ {
+  "card": "C010",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 1984.5,
+  "t_end": 2019.5,
+  "level": "20",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Interstitial #2 after L20: ~35s, Block Loop Shooter (ad copy 'Tired of boring endless shooter game with too many frustrating ads? Uninstall and try Block Loop Shooter... 0 annoying ads'); player opened Play Store page at ~33:31",
+  "fields": [
+   {
+    "name": "type",
+    "value": "interstitial (forced)"
+   },
+   {
+    "name": "duration",
+    "value": "~35s"
+   },
+   {
+    "name": "app",
+    "value": "Block Loop Shooter"
+   }
+  ],
+  "proof_t": 1984.52
+ },
+ {
+  "card": "C011",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 1254.02,
+  "t_end": 1258.51,
+  "level": "15",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Level 15 tutorial 'Tap your powerup!' pointer over the bottom-left powerup button from about 1254s to 1258.5s, after the Shuffle popup. No purchase, ad, or offer.",
+  "fields": [
+   {
+    "name": "tutorial",
+    "value": "Tap your powerup!"
+   },
+   {
+    "name": "gold",
+    "value": "1560"
+   }
+  ],
+  "proof_t": 1254.13
+ },
+ {
+  "card": "C012",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 1894.0,
+  "t_end": 1897.0,
+  "level": "20",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "No Ads icon appears on the map after L19 (first interstitial) and a NO ADS popup auto-opens",
+  "fields": [
+   {
+    "name": "price",
+    "value": "USD 7.99"
+   }
+  ],
+  "proof_t": 1896.82
+ },
+ {
+  "card": "C013",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 20.03,
+  "t_end": 20.5,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.6,
+  "summary": "Main menu (title and level/mode buttons, Play area) becomes visible at 20.03s, after the loading bar; player has not started a level yet in this section.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "main menu with Play button and icon buttons"
+   },
+   {
+    "name": "loading_bar",
+    "value": "still showing Loading at 20.03s"
+   }
+  ],
+  "proof_t": 20.03
+ },
+ {
+  "card": "C014",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 3248.51,
+  "t_end": 3387.54,
+  "level": "26",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Level 26 attempt (panda pixel-art board, marked Hard on the map) starts with no visible entry cost, lives or energy deduction; HUD shows only gear, Level 26 label and gold 2000.",
+  "fields": [
+   {
+    "name": "entry cost",
+    "value": "none visible"
+   },
+   {
+    "name": "HUD",
+    "value": "gear, Level 26 label, gold 2000 with plus button; no lives, energy or timer"
+   },
+   {
+    "name": "powerup badges",
+    "value": "count badge 1 on bottom powerup and booster buttons"
+   }
+  ],
+  "proof_t": 3248.61
+ },
+ {
+  "card": "C015",
+  "role": "economy_designer",
+  "item": "source",
+  "t_start": 94.6,
+  "t_end": 3938.0,
+  "level": "1",
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Level-completion reward: 40 coins on every level 1-28 (result screen 'REWARDS 40'); coin counter counts up e.g. 1000->1040 after L1",
+  "fields": [
+   {
+    "name": "amount",
+    "value": "40 coins per win"
+   },
+   {
+    "name": "balance check",
+    "value": "1000 start + 28x40 = 2120 at 65:37, matches counter"
+   }
+  ],
+  "proof_t": 97.01
+ },
+ {
+  "card": "C016",
+  "role": "producer",
+  "item": "progress_point",
+  "t_start": 3388.01,
+  "t_end": null,
+  "level": "26",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Level 26 Completed popup with trophy, Rewards of 40 gold and an 80 reward (gem-style icon), Continue button; gold reads 2000 before collection.",
+  "fields": [
+   {
+    "name": "reward_gold",
+    "value": "40"
+   },
+   {
+    "name": "reward_extra",
+    "value": "80 (icon)"
+   },
+   {
+    "name": "gold_before_collection",
+    "value": "2000"
+   },
+   {
+    "name": "button",
+    "value": "Continue"
+   }
+  ],
+  "proof_t": 3388.01
+ },
+ {
+  "card": "C017",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 97.01,
+  "t_end": 97.01,
+  "level": "1",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Level 1 reward screen: coins fly into the gold counter (1000 to 1023) at 97.01s, confirming the 40-gold reward is credited after the win.",
+  "fields": [
+   {
+    "name": "reward",
+    "value": "40 gold"
+   },
+   {
+    "name": "gold_after",
+    "value": "1023"
+   }
+  ],
+  "proof_t": 97.01
+ },
+ {
+  "card": "C018",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 225.03,
+  "t_end": 225.5,
+  "level": "4",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Title screen still loading at 225.03s ('Loading..'); no menu, tutorial or reward screen visible.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "Pixel Flow title with Loading.. label"
+   }
+  ],
+  "proof_t": 225.03
+ },
+ {
+  "card": "C019",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 2230.52,
+  "t_end": 2231.0,
+  "level": "21",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Loading splash continues at 2230.52s with a blurred board behind it; still no ad, offer, or shop visible in these frames.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "Loading splash"
+   },
+   {
+    "name": "monetization_visible",
+    "value": "none"
+   }
+  ],
+  "proof_t": 2230.52
+ },
+ {
+  "card": "C020",
+  "role": "producer",
+  "item": "progress_point",
+  "t_start": 3945.5,
+  "t_end": 3949.5,
+  "level": "29",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Recording ends on the home map with Level 29 next (Hard), L30 Very Hard, 5 lives, 2120 coins",
+  "fields": [
+   {
+    "name": "coins",
+    "value": "2120"
+   },
+   {
+    "name": "lives",
+    "value": "5 MAX"
+   }
+  ],
+  "proof_t": 3949.52
+ },
+ {
+  "card": "C021",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 3159.03,
+  "t_end": 3160.01,
+  "level": "25",
+  "evidence": "inferred",
+  "confidence": 0.6,
+  "summary": "Level 25 reward credit still not visible at section start (gold 1960 on result screen); the game is replaced by a black screen at 3160.01s, probably an ad.",
+  "fields": [
+   {
+    "name": "gold_before_credit",
+    "value": "1960"
+   }
+  ],
+  "proof_t": 3160.01
+ },
+ {
+  "card": "C022",
+  "role": "producer",
+  "item": "key_finding",
+  "t_start": 344.0,
+  "t_end": 1721.0,
+  "level": "18",
+  "evidence": "inferred",
+  "confidence": 0.8,
+  "summary": "Unlock schedule compresses into the first 18 levels (L7 Add Tray, L8 Surprise Pig, L12 Hand, L14 Connected Pig, L15 Shuffle, L18 Super Pig + Daily Rewards = about 28 min of play); after L18 only ads and difficulty labels appear. Map teases L36 key, L71 chest, L76 Medal Rush.",
+  "fields": [],
+  "proof_t": 1659.81
+ },
+ {
+  "card": "C023",
+  "role": "producer",
+  "item": "gating_point",
+  "t_start": 1238.52,
+  "t_end": 1254.02,
+  "level": "15",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Shuffle powerup reward popup ('Shuffle the pigs in queues!' with CLAIM) covers the Level 15 board from 1238.5s; it stays on screen until the player taps about 1254s, roughly 15s of waiting.",
+  "fields": [
+   {
+    "name": "reward",
+    "value": "Shuffle powerup"
+   },
+   {
+    "name": "action_required",
+    "value": "CLAIM button"
+   },
+   {
+    "name": "on_screen_duration",
+    "value": "about 15s (1238.5s to 1253.5s)"
+   }
+  ],
+  "proof_t": 1238.52
+ },
+ {
+  "card": "C024",
+  "role": "economy_designer",
+  "item": "balance_reading",
+  "t_start": 3764.02,
+  "t_end": 3898.52,
+  "level": "28",
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Gold reads 2080 in the top bar throughout Level 28 gameplay (3764 to 3898s), with no spend or gain visible.",
+  "fields": [
+   {
+    "name": "currency",
+    "value": "gold"
+   },
+   {
+    "name": "balance",
+    "value": "2080"
+   },
+   {
+    "name": "change",
+    "value": "none visible"
+   }
+  ],
+  "proof_t": 3764.13
+ },
+ {
+  "card": "C025",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 3712.03,
+  "t_end": 3720.0,
+  "level": "27",
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Level 27 completes with a LEVEL 27 COMPLETED popup showing a trophy, a Rewards panel with a 40 gold coin, a Continue button and a second button reading 80 with a bundle icon. No fail and no lives change visible.",
+  "fields": [
+   {
+    "name": "reward_shown",
+    "value": "40 gold"
+   },
+   {
+    "name": "second_button",
+    "value": "80 with bundle icon (unresolved)"
+   },
+   {
+    "name": "fail",
+    "value": "none"
+   }
+  ],
+  "proof_t": 3712.32
+ },
+ {
+  "card": "C026",
+  "role": "game_designer",
+  "item": "core_and_meta",
+  "t_start": 286.54,
+  "t_end": null,
+  "level": "5",
+  "evidence": "inferred",
+  "confidence": 0.5,
+  "summary": "Level 5 ends with a completion reward screen; the gold tally has not yet started at 286.5s, so the expected post-tally balance is 1200.",
+  "fields": [
+   {
+    "name": "expected_gold_after_tally",
+    "value": "1200 (inferred from 1160 + 40)"
+   }
+  ],
+  "proof_t": 286.54
+ },
+ {
+  "card": "C027",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 1855.7,
+  "t_end": 1869.5,
+  "level": "19",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Install ad for Lost Asylum (gameplay playable-ad style: cannon/pig shots, Install button) runs over the end of Level 19 from 1855.7s to about 1869s, covering the post-Level 19 flow.",
+  "fields": [
+   {
+    "name": "ad_type",
+    "value": "playable-style install ad with Install button"
+   },
+   {
+    "name": "advertiser",
+    "value": "Lost Asylum"
+   }
+  ],
+  "proof_t": 1856.51
+ },
+ {
+  "card": "C028",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 75.3,
+  "t_end": null,
+  "level": null,
+  "evidence": "inferred",
+  "confidence": 0.8,
+  "summary": "Shop price ladder implies coin economy scale: 1,000 coins = USD 1.99, 5,000 = 7.99, 10,000 = 14.99, 25,000 = 28.99, 50,000 = 54.99, 100,000 = 99.99; player income is 40 coins/level, so 1,000 coins = 25 levels of rewards",
+  "fields": [
+   {
+    "name": "USD per 1000 coins",
+    "value": "1.99, 1.60, 1.50, 1.16, 1.10, 1.00"
+   }
+  ],
+  "proof_t": 75.31
+ },
+ {
+  "card": "C029",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 1981.52,
+  "t_end": 1982.02,
+  "level": "20",
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Level 20 completes with a 'LEVEL 20 COMPLETED!' popup showing a Rewards panel with a base 40 gold and a Continue button. Gold reads 1760 before the reward, and no coins have flown in yet.",
+  "fields": [
+   {
+    "name": "base_reward",
+    "value": "40 gold"
+   },
+   {
+    "name": "gold_before_reward",
+    "value": "1760"
+   },
+   {
+    "name": "buttons",
+    "value": "Continue; second button showing 80 with purple box icon"
+   },
+   {
+    "name": "ad_or_timer",
+    "value": "none visible"
+   }
+  ],
+  "proof_t": 1981.52
+ },
+ {
+  "card": "C030",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 1856.51,
+  "t_end": 1869.51,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Playable install ad for Last Asylum (Lost Asylum) from about 1856.5s to 1869.5s, not Pixel Flow gameplay. It shows a green Install button and a 'Drag to move' control; it ends on a 'Play Now' title card at 1869.51s.",
+  "fields": [
+   {
+    "name": "ad_type",
+    "value": "playable install ad"
+   },
+   {
+    "name": "advertiser_game",
+    "value": "Last Asylum (Lost Asylum)"
+   },
+   {
+    "name": "cta",
+    "value": "Install (green button)"
+   },
+   {
+    "name": "duration_s",
+    "value": "about 13"
+   }
+  ],
+  "proof_t": 1867.52
+ },
+ {
+  "card": "C031",
+  "role": "economy_designer",
+  "item": "source",
+  "t_start": 3899.03,
+  "t_end": null,
+  "level": "28",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Level 28 completion reward of 40 gold is shown in the Rewards panel; coin fly-in not yet visible by 3900.00s.",
+  "fields": [
+   {
+    "name": "amount",
+    "value": "40 gold"
+   },
+   {
+    "name": "status",
+    "value": "shown on popup, not yet added"
+   }
+  ],
+  "proof_t": 3900.0
+ },
+ {
+  "card": "C032",
+  "role": "monetization",
+  "item": "offer",
+  "t_start": 1850.53,
+  "t_end": 1852.01,
+  "level": "19",
+  "evidence": "read",
+  "confidence": 0.6,
+  "summary": "Level 19 completion popup shows the 80 option (purple box icon with 80 and coin) beside Continue; same option as Levels 10 to 18, not used. Price and nature still unknown.",
+  "fields": [
+   {
+    "name": "option_label",
+    "value": "80 with purple box and coin icon"
+   },
+   {
+    "name": "base_reward",
+    "value": "40 gold"
+   },
+   {
+    "name": "gold_before",
+    "value": "1720"
+   },
+   {
+    "name": "price",
+    "value": "unknown"
+   },
+   {
+    "name": "nature",
+    "value": "unknown (rewarded ad, multiplier, or paid option)"
+   }
+  ],
+  "proof_t": 1850.6
+ },
+ {
+  "card": "C033",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 3054.02,
+  "t_end": null,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Full-screen Pixel Flow splash with Loading at the bottom appears at 3054.02s over the main menu map (levels 25 to 27) as the game transitions toward Level 25. No ad, offer or shop visible.",
+  "fields": [],
+  "proof_t": 3054.02
+ },
+ {
+  "card": "C034",
+  "role": "game_designer",
+  "item": "core_and_meta",
+  "t_start": 70.31,
+  "t_end": 76.5,
+  "level": "1",
+  "evidence": "inferred",
+  "confidence": 0.6,
+  "summary": "Long-term goal visible on menu: locked features at levels 14/18, 36, 71, and 76; the level path (1-3 nodes shown) is the core loop entry through Play.",
+  "fields": [
+   {
+    "name": "locked_milestones",
+    "value": "Level 14 or 18, 36, 71, 76"
+   },
+   {
+    "name": "core_loop_entry",
+    "value": "Play button on level path"
+   }
+  ],
+  "proof_t": 76.04
+ },
+ {
+  "card": "C035",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 3758.0,
+  "t_end": 3762.02,
+  "level": "27",
+  "evidence": "read",
+  "confidence": 0.6,
+  "summary": "Menu idle at start of Level 28 region with Play button and Start selected; no tutorial or forced tap visible. The Play button is slightly pressed-looking in the final frames, but no level start is seen before the section ends.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "2080"
+   },
+   {
+    "name": "hearts",
+    "value": "5 (MAX)"
+   }
+  ],
+  "proof_t": 3762.02
+ },
+ {
+  "card": "C036",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 2229.51,
+  "t_end": 2231.0,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Pixel Flow title screen with 'Loading.' label and block scenery; the game is reloading after the Level 21 menu visit, no menu, tutorial or level visible.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "title with Loading label"
+   },
+   {
+    "name": "tutorial",
+    "value": "none visible"
+   }
+  ],
+  "proof_t": 2229.51
+ },
+ {
+  "card": "C037",
+  "role": "game_designer",
+  "item": "tutorial_step",
+  "t_start": 105.0,
+  "t_end": 114.0,
+  "level": "2",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "L2 message: 'Five piggies can travel on the conveyor at once!' (conveyor cap 5/5); tap-to-continue",
+  "fields": [
+   {
+    "name": "forced",
+    "value": "message with 'Tap to Continue' - suggestive"
+   },
+   {
+    "name": "teaches",
+    "value": "conveyor capacity of 5"
+   }
+  ],
+  "proof_t": 107.51
+ },
+ {
+  "card": "C038",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 182.5,
+  "t_end": 220.5,
+  "level": "4",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L4 win ~38s; large 3-colour concentric board",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~38s"
+   }
+  ],
+  "proof_t": 186.01
+ },
+ {
+  "card": "C039",
+  "role": "producer",
+  "item": "key_finding",
+  "t_start": 79.0,
+  "t_end": 3899.0,
+  "level": "28",
+  "evidence": "inferred",
+  "confidence": 0.8,
+  "summary": "Pace: ~28 levels in 65 min, 100% win rate, zero life loss. Early levels take 15-50s; from L21 each level takes 2.5-4 min. No energy wall; the only friction is interstitial ads (from L19) and the No Ads upsell.",
+  "fields": [
+   {
+    "name": "level time",
+    "value": "L1 15s, L7 50s, L13 158s, L22 187s, L27 236s"
+   }
+  ],
+  "proof_t": 3899.13
+ },
+ {
+  "card": "C040",
+  "role": "producer",
+  "item": "progress_point",
+  "t_start": 287.0,
+  "t_end": 3899.0,
+  "level": "28",
+  "evidence": "inferred",
+  "confidence": 0.85,
+  "summary": "Level 5 cleared at 4:47; level 10 at 13:29; level 15 at 22:38; level 20 at 33:01; level 25 at 52:38; level 28 at 64:59",
+  "fields": [
+   {
+    "name": "L5 done",
+    "value": "4:47"
+   },
+   {
+    "name": "L10 done",
+    "value": "13:29"
+   },
+   {
+    "name": "L15 done",
+    "value": "22:38"
+   },
+   {
+    "name": "L20 done",
+    "value": "33:01"
+   },
+   {
+    "name": "L25 done",
+    "value": "52:38"
+   },
+   {
+    "name": "L28 done",
+    "value": "64:59"
+   },
+   {
+    "name": "minutes per level (L1-5, L6-10, L11-15, L16-20, L21-25, L26-28)",
+    "value": "~0.9, 1.7, 1.8, 2.1(+ads), 3.9, 3.8"
+   }
+  ],
+  "proof_t": 3899.13
+ },
+ {
+  "card": "C041",
+  "role": "economy_designer",
+  "item": "balance_reading",
+  "t_start": 2656.52,
+  "t_end": 2661.52,
+  "level": "23",
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Gold reads 1880 in the top bar on the Level 23 completion popup, before the 40 reward is added; value holds across 2656.52s to 2661.52s.",
+  "fields": [
+   {
+    "name": "currency",
+    "value": "gold"
+   },
+   {
+    "name": "balance",
+    "value": "1880"
+   }
+  ],
+  "proof_t": 2656.63
+ },
+ {
+  "card": "C042",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 1225.0,
+  "t_end": 1227.5,
+  "level": "14",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Player holds the Level 14 result screen without tapping Continue across the whole section; reward credit not yet visible at 1227.50s.",
+  "fields": [
+   {
+    "name": "gold_at_end",
+    "value": "1520"
+   }
+  ],
+  "proof_t": 1227.5
+ },
+ {
+  "card": "C043",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 2966.5,
+  "t_end": 3042.5,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Interstitial #6 after L24: ~76s Hero Wars ad (Install button, 'PLAY NOW!' end card)",
+  "fields": [
+   {
+    "name": "type",
+    "value": "interstitial"
+   },
+   {
+    "name": "duration",
+    "value": "~76s"
+   },
+   {
+    "name": "app",
+    "value": "Hero Wars: Alliance"
+   }
+  ],
+  "proof_t": 3022.03
+ },
+ {
+  "card": "C044",
+  "role": "producer",
+  "item": "key_finding",
+  "t_start": 393.04,
+  "t_end": null,
+  "level": "7",
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Level 7 board is almost cleared by 393.04s (only a few pixels and a stray dot remain), ammo 6/6, but no Level Complete popup, reward or gold change is visible; gold still reads 1240. Level 7 completion and its reward are not yet confirmed.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "1240"
+   },
+   {
+    "name": "status",
+    "value": "board nearly empty, no win popup yet"
+   }
+  ],
+  "proof_t": 393.04
+ },
+ {
+  "card": "C045",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 2484.0,
+  "t_end": 2656.5,
+  "level": "23",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L23 win ~173s; concentric rainbow squares",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~173s"
+   }
+  ],
+  "proof_t": 2535.72
+ },
+ {
+  "card": "C046",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 342.0,
+  "t_end": 348.0,
+  "level": "7",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Add Tray (extra conveyor tray, 5/5 -> 6/6) unlocked at L7 via CLAIM popup; booster bar appears with 3 padlocked slots Lv12, Lv15, Lv18",
+  "fields": [
+   {
+    "name": "type",
+    "value": "booster"
+   },
+   {
+    "name": "named levels",
+    "value": "Lv12, Lv15, Lv18 for next three booster slots"
+   },
+   {
+    "name": "forced",
+    "value": "CLAIM button on popup; board dimmed"
+   }
+  ],
+  "proof_t": 344.13
+ },
+ {
+  "card": "C047",
+  "role": "producer",
+  "item": "session_break",
+  "t_start": 1179.51,
+  "t_end": 1180.52,
+  "level": "14",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Pixel Flow title screen with Loading label at 1179.5s, right after the Level 13 gold collection on the map and with Play on Level 14 showing. Another reload with no level played.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "Pixel Flow title with Loading / Loading... label"
+   },
+   {
+    "name": "preceding state",
+    "value": "Map with Play on Level 14, gold 1520"
+   }
+  ],
+  "proof_t": 1179.51
+ },
+ {
+  "card": "C048",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 1902.0,
+  "t_end": 1906.0,
+  "level": "19",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "No Ads offer popup stays open from 1902.0s to 1905.5s with USD 7.99 button; the player closes it with the red X, returning to the menu.",
+  "fields": [
+   {
+    "name": "HUD gold after tally",
+    "value": "1760"
+   },
+   {
+    "name": "Offer",
+    "value": "No Ads, USD 7.99"
+   },
+   {
+    "name": "Close",
+    "value": "red X at about 1906.0s"
+   }
+  ],
+  "proof_t": 1902.0
+ },
+ {
+  "card": "C049",
+  "role": "monetization",
+  "item": "shop_visit",
+  "t_start": 1906.5,
+  "t_end": 1916.0,
+  "level": "20",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Shop (player-opened 31:48): new top 'NO ADS USD 7.99 POPULAR' banner, gold packs, plus NO ADS BUNDLES and BUNDLES sections appear for the first time",
+  "fields": [
+   {
+    "name": "No Ads Bundle",
+    "value": "USD 11.99: 1,000 coins, Add Tray x1, Hand x1, Shuffle x1, Super Pig x1, 1h infinite lives, no ads"
+   },
+   {
+    "name": "Small Bundle",
+    "value": "USD 9.99: 5,000 coins + 4 boosters x1 + 2h infinite lives"
+   },
+   {
+    "name": "Medium Bundle",
+    "value": "USD 19.99: 10,000 coins + 4 boosters x2 + 2h infinite lives"
+   },
+   {
+    "name": "Ultra Bundle",
+    "value": "USD 34.99: 25,000 coins + 4 boosters x5 + 6h infinite lives"
+   }
+  ],
+  "proof_t": 1912.11
+ },
+ {
+  "card": "C050",
+  "role": "producer",
+  "item": "progress_point",
+  "t_start": 2481.52,
+  "t_end": 2482.03,
+  "level": "22",
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Map back at 2481.52s with Play on level 23 area (Hard on 24), gold 1880, lives 16m 17s; Level 23 not started by 2482.03s.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "1880"
+   },
+   {
+    "name": "lives_timer",
+    "value": "16m 17s"
+   }
+  ],
+  "proof_t": 2482.03
+ },
+ {
+  "card": "C051",
+  "role": "economy_designer",
+  "item": "balance_reading",
+  "t_start": 1378.52,
+  "t_end": 1378.52,
+  "level": "16",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Gold reads 1573 mid-animation at 1378.52s while the Level 15 reward coins fly in; settled value expected about 1600, not yet seen.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "1573"
+   },
+   {
+    "name": "expected_settled",
+    "value": "1600"
+   }
+  ],
+  "proof_t": 1378.52
+ },
+ {
+  "card": "C052",
+  "role": "monetization",
+  "item": "shop_visit",
+  "t_start": 67.5,
+  "t_end": 76.0,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "First shop visit (player-opened, pre-L1): only 'GOLD PACKS' 6 tiles, no bundles, no No-Ads, no lives items",
+  "fields": [
+   {
+    "name": "1,000 coins",
+    "value": "USD 1.99"
+   },
+   {
+    "name": "5,000",
+    "value": "USD 7.99"
+   },
+   {
+    "name": "10,000",
+    "value": "USD 14.99"
+   },
+   {
+    "name": "25,000",
+    "value": "USD 28.99"
+   },
+   {
+    "name": "50,000",
+    "value": "USD 54.99"
+   },
+   {
+    "name": "100,000",
+    "value": "USD 99.99"
+   },
+   {
+    "name": "opened by",
+    "value": "player"
+   }
+  ],
+  "proof_t": 75.31
+ },
+ {
+  "card": "C053",
+  "role": "producer",
+  "item": "key_finding",
+  "t_start": 2422.01,
+  "t_end": 2459.03,
+  "level": "22",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Level 22 win popup (40 gold plus 80 chest) at 2417.5s was never collected: after the post-win reload the player was pushed into an ad chain at 2422s that runs to at least 2459s, so Pixel Flow progress stays at Level 22 with gold 1840 uncollected.",
+  "fields": [
+   {
+    "name": "gold_at_last_read",
+    "value": "1840 (uncollected 40 reward)"
+   },
+   {
+    "name": "chest_reward",
+    "value": "80 (uncollected)"
+   },
+   {
+    "name": "ad_duration_so_far",
+    "value": "about 37s"
+   }
+  ],
+  "proof_t": 2422.01
+ },
+ {
+  "card": "C054",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 1465.54,
+  "t_end": 1468.51,
+  "level": "16",
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Level 16 completion screen: 'LEVEL 16 COMPLETED!' with Rewards panel showing 40 gold, Continue button and a second reward chest reading 80 (same bonus-chest pattern as Levels 10-15). HUD gold reads 1600 before the tally.",
+  "fields": [
+   {
+    "name": "reward_gold",
+    "value": "40"
+   },
+   {
+    "name": "bonus_chest",
+    "value": "80"
+   },
+   {
+    "name": "hud_gold_before_tally",
+    "value": "1600"
+   },
+   {
+    "name": "buttons",
+    "value": "Continue"
+   }
+  ],
+  "proof_t": 1465.54
+ },
+ {
+  "card": "C055",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 2196.0,
+  "t_end": 2205.02,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Playable install ad (blue runner shooting through gates, Install button) runs from 2196s to 2205s; this is not Pixel Flow gameplay, and the Level 21 reward and Level 22 are still not visible.",
+  "fields": [
+   {
+    "name": "ad_type",
+    "value": "playable install ad"
+   },
+   {
+    "name": "ad_title",
+    "value": "unknown (blue runner game)"
+   },
+   {
+    "name": "cta",
+    "value": "Install"
+   }
+  ],
+  "proof_t": 2196.0
+ },
+ {
+  "card": "C056",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 2421.5,
+  "t_end": 2422.01,
+  "level": "22",
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Loading screen at 2421.50s still shown; at 2422.01s the screen is fully black with only a small sound icon and a '»' skip button at top, a possible ad or transition, not Pixel Flow gameplay.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "black transition, possible ad"
+   }
+  ],
+  "proof_t": 2422.01
+ },
+ {
+  "card": "C057",
+  "role": "producer",
+  "item": "session_break",
+  "t_start": 1.0,
+  "t_end": 3949.0,
+  "level": null,
+  "evidence": "inferred",
+  "confidence": 0.6,
+  "summary": "Every level starts through a PIXEL FLOW loading screen (1-2s) and returns through another after result; no app restart besides the first launch",
+  "fields": [],
+  "proof_t": 97.52
+ },
+ {
+  "card": "C058",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 404.0,
+  "t_end": 408.0,
+  "level": "8",
+  "evidence": "read",
+  "confidence": 0.75,
+  "summary": "L8 attempt 1: Surprise Pig intro, then Settings > Return Home after ~2s (quit)",
+  "fields": [
+   {
+    "name": "result",
+    "value": "quit"
+   },
+   {
+    "name": "new mechanic",
+    "value": "Surprise Pig (? pigs with hidden ammo)"
+   }
+  ],
+  "proof_t": 406.51
+ },
+ {
+  "card": "C059",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 1856.5,
+  "t_end": 1893.5,
+  "level": "19",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "FIRST interstitial: after L19 result Continue (30:56), 37s video for Last Asylum: Plague (Install button, end card GET / Interested / Not interested); player tapped through to Google Play at ~31:26",
+  "fields": [
+   {
+    "name": "type",
+    "value": "interstitial (forced)"
+   },
+   {
+    "name": "advertised app",
+    "value": "Last Asylum: Plague"
+   },
+   {
+    "name": "duration",
+    "value": "~37s"
+   },
+   {
+    "name": "trigger",
+    "value": "Continue on L19 result"
+   }
+  ],
+  "proof_t": 1861.03
+ },
+ {
+  "card": "C060",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 1181.0,
+  "t_end": 1186.0,
+  "level": "14",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Connected Pig 'New Feature' at L14: 'They move together!'",
+  "fields": [
+   {
+    "name": "type",
+    "value": "pig variant"
+   }
+  ],
+  "proof_t": 1185.52
+ },
+ {
+  "card": "C061",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 346.0,
+  "t_end": 393.5,
+  "level": "7",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L7 win ~50s; 3-colour board; conveyor capacity grows 5->6 via Add Tray; booster bar with 1 usable + 3 locked slots appears",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~50s"
+   },
+   {
+    "name": "booster",
+    "value": "Add Tray (free, claimed in popup)"
+   },
+   {
+    "name": "limit",
+    "value": "conveyor 6/6 after Add Tray"
+   }
+  ],
+  "proof_t": 347.61
+ },
+ {
+  "card": "C062",
+  "role": "producer",
+  "item": "timer",
+  "t_start": 3054.52,
+  "t_end": 3055.5,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Title screen Loading persists from 3054.52s through at least 3055.50s (Loading... visible in both frames); wait length still unknown.",
+  "fields": [
+   {
+    "name": "observed_wait_so_far",
+    "value": "at least 1.0s"
+   }
+  ],
+  "proof_t": 3055.5
+ },
+ {
+  "card": "C063",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 223.22,
+  "t_end": 223.51,
+  "level": "4",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Level 4 reward screen: coins fly into the gold counter from 1120 at 223.22s (1129 shown) to 1149 at 223.51s, confirming the 40-gold reward is credited; the counter was still rising at the end of the section (expected final about 1160).",
+  "fields": [
+   {
+    "name": "gold_counter_at_223.22s",
+    "value": "1129"
+   },
+   {
+    "name": "gold_counter_at_223.51s",
+    "value": "1149"
+   },
+   {
+    "name": "expected_final_gold",
+    "value": "1160 (inferred from 1120 + 40)"
+   }
+  ],
+  "proof_t": 223.51
+ },
+ {
+  "card": "C064",
+  "role": "monetization",
+  "item": "liveops_event",
+  "t_start": 1659.8,
+  "t_end": 1662.0,
+  "level": "18",
+  "evidence": "read",
+  "confidence": 0.75,
+  "summary": "Daily Rewards (L18): 7-day login calendar, streak ticks at day 8 / 15 / 23 (booster, 300 coins, 6h infinite lives); day 1 = 30 min infinite lives. Teased locked features: Fire Quest (L13) and Medal Rush (L76); no running events seen",
+  "fields": [
+   {
+    "name": "name",
+    "value": "Daily Rewards"
+   },
+   {
+    "name": "duration",
+    "value": "7-day cycle, long streak 23 days"
+   },
+   {
+    "name": "Medal Rush",
+    "value": "locked until L76"
+   },
+   {
+    "name": "Fire Quest",
+    "value": "locked, L13 (low-res read); never seen unlocked"
+   }
+  ],
+  "proof_t": 1659.81
+ },
+ {
+  "card": "C065",
+  "role": "producer",
+  "item": "other",
+  "t_start": 2024.0,
+  "t_end": 3472.0,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Hard-level tags appear on map from L24; players beat Hard L24 and L28 at first try with free boosters",
+  "fields": [],
+  "proof_t": 2023.61
+ },
+ {
+  "card": "C066",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 404.52,
+  "t_end": 406.0,
+  "level": "8",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Level 8 in progress at 404.52s with the in-level Settings popup open (Sounds, Haptic OFF, Privacy Settings, Contact Us, Restart Level, Return Home); board hidden behind popup, gold 1280, Level 8 label visible. Popup still open at 406.00s; no result screen.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "1280"
+   },
+   {
+    "name": "popup",
+    "value": "Settings (Restart Level, Return Home)"
+   },
+   {
+    "name": "version",
+    "value": "0.30.0 (146)"
+   },
+   {
+    "name": "haptic",
+    "value": "OFF"
+   }
+  ],
+  "proof_t": 404.52
+ },
+ {
+  "card": "C067",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 393.51,
+  "t_end": 395.54,
+  "level": "7",
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Level 7 won: LEVEL 7 COMPLETED result screen with trophy and 40 gold reward shown at 393.51s; gold counter reads 1240 before the reward is credited. Board was nearly empty at the prior section end.",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "reward",
+    "value": "40 gold"
+   },
+   {
+    "name": "gold_before",
+    "value": "1240"
+   },
+   {
+    "name": "gold_after",
+    "value": "1280"
+   }
+  ],
+  "proof_t": 393.62
+ },
+ {
+  "card": "C068",
+  "role": "game_designer",
+  "item": "core_and_meta",
+  "t_start": 1913.52,
+  "t_end": 1915.52,
+  "level": "19",
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Level 20 is not yet started by 1915.5s; the menu shows Play with the next level path (20-22). The Level 19 reward is confirmed at 1760 gold.",
+  "fields": [
+   {
+    "name": "Gold",
+    "value": "1760"
+   },
+   {
+    "name": "Hearts",
+    "value": "5 (MAX)"
+   }
+  ],
+  "proof_t": 1915.52
+ },
+ {
+  "card": "C069",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 1014.0,
+  "t_end": 1172.0,
+  "level": "13",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L13 win ~158s; avocado pixel art, many 5/10/20 ammo pigs",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~158s"
+   }
+  ],
+  "proof_t": 1019.21
+ },
+ {
+  "card": "C070",
+  "role": "monetization",
+  "item": "offer",
+  "t_start": 3712.03,
+  "t_end": 3720.0,
+  "level": "27",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Level 27 completion popup shows base 40-gold reward, Continue button, and the unexplained 80 option (purple box with coin) beside Continue; gold reads 2040; 80 option not tapped.",
+  "fields": [
+   {
+    "name": "base_reward",
+    "value": "40 gold"
+   },
+   {
+    "name": "alt_option_label",
+    "value": "80 with purple box icon and coin"
+   },
+   {
+    "name": "price",
+    "value": "unknown"
+   },
+   {
+    "name": "nature",
+    "value": "unknown (ad, multiplier or paid option)"
+   },
+   {
+    "name": "gold_before",
+    "value": "2040"
+   },
+   {
+    "name": "status",
+    "value": "not used"
+   }
+  ],
+  "proof_t": 3712.32
+ },
+ {
+  "card": "C071",
+  "role": "game_designer",
+  "item": "tutorial_step",
+  "t_start": 79.0,
+  "t_end": 85.0,
+  "level": "1",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "L1 forced step: 'Pick a piggy and start clearing pixels!' with hand pointing at the 40-ammo pig; other pigs dimmed",
+  "fields": [
+   {
+    "name": "forced",
+    "value": "yes - hand, rest of screen dimmed"
+   },
+   {
+    "name": "teaches",
+    "value": "tap a piggy to send it onto the conveyor"
+   }
+  ],
+  "proof_t": 80.02
+ },
+ {
+  "card": "C072",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 1721.14,
+  "t_end": 1725.52,
+  "level": "18",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Level 18 completion popup stays open with no coins flying in, no ad, offer timer, or shop visible through 1725.52s.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "1680 throughout"
+   },
+   {
+    "name": "ad_or_offer_visible",
+    "value": "no"
+   }
+  ],
+  "proof_t": 1722.22
+ },
+ {
+  "card": "C073",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 3764.0,
+  "t_end": 3899.0,
+  "level": "28",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "L28 (labelled Hard on map) win ~135s; puzzle-piece pink/cyan/green board",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~135s"
+   },
+   {
+    "name": "difficulty_label",
+    "value": "Hard (map tag seen 54:00 on L28)"
+   }
+  ],
+  "proof_t": 3764.02
+ },
+ {
+  "card": "C074",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 133.02,
+  "t_end": 133.52,
+  "level": "2",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Pixel Flow title splash with a Loading bar at the bottom at 133.02s and still loading at 133.52s; no currency, lives or energy value visible, so the gold balance cannot be read in this section.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "title splash with Loading bar"
+   },
+   {
+    "name": "economy_content",
+    "value": "none visible"
+   }
+  ],
+  "proof_t": 133.02
+ },
+ {
+  "card": "C075",
+  "role": "producer",
+  "item": "timer",
+  "t_start": 1469.01,
+  "t_end": 1470.03,
+  "level": "16",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Title screen Loading persists from 1469.0s through at least 1470.03s (Loading.. dots animate); wait length still unknown.",
+  "fields": [
+   {
+    "name": "wait_so_far_s",
+    "value": "at least 1.0"
+   }
+  ],
+  "proof_t": 1470.03
+ },
+ {
+  "card": "C076",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 3160.5,
+  "t_end": 3240.5,
+  "level": "25",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Interstitial #7 after L25: ~80s Hero Wars ad",
+  "fields": [
+   {
+    "name": "duration",
+    "value": "~80s"
+   },
+   {
+    "name": "app",
+    "value": "Hero Wars (knight/gold-bar creative)"
+   }
+  ],
+  "proof_t": 3200.0
+ },
+ {
+  "card": "C077",
+  "role": "monetization",
+  "item": "offer",
+  "t_start": 3158.02,
+  "t_end": 3158.52,
+  "level": "25",
+  "evidence": "read",
+  "confidence": 0.6,
+  "summary": "Level 25 completion popup shows the unexplained 80 option (purple box icon with 80 and coin) beside Continue. Not used. Price and whether it is an ad or a paid item are not readable.",
+  "fields": [
+   {
+    "name": "option_label",
+    "value": "80 with purple box icon and coin"
+   },
+   {
+    "name": "price",
+    "value": "unknown"
+   },
+   {
+    "name": "type",
+    "value": "unknown (rewarded, multiplier, or paid)"
+   },
+   {
+    "name": "taken",
+    "value": "no"
+   }
+  ],
+  "proof_t": 3158.02
+ },
+ {
+  "card": "C078",
+  "role": "producer",
+  "item": "progress_point",
+  "t_start": 102.01,
+  "t_end": 129.5,
+  "level": "2",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Level 2 board starts at 102.01s: a colourful purple and yellow pixel grid, ammo counter 5/5, gold 1040; piggies are sent onto the conveyor from 103.53s.",
+  "fields": [
+   {
+    "name": "board",
+    "value": "purple/yellow pixel grid"
+   },
+   {
+    "name": "ammo counter at start",
+    "value": "5/5"
+   },
+   {
+    "name": "gold",
+    "value": "1040"
+   }
+  ],
+  "proof_t": 102.01
+ },
+ {
+  "card": "C079",
+  "role": "economy_designer",
+  "item": "balance_reading",
+  "t_start": 347.6,
+  "t_end": 3937.0,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Coin balance 1240 after L6 (5:47), 1400 after L10 (13:50), 1760 at L20 (31:50), 2000 after L25 (54:06), 2120 at end (65:37)",
+  "fields": [
+   {
+    "name": "5:47",
+    "value": "1240"
+   },
+   {
+    "name": "13:50",
+    "value": "1400"
+   },
+   {
+    "name": "31:50",
+    "value": "1760"
+   },
+   {
+    "name": "54:06",
+    "value": "2000"
+   },
+   {
+    "name": "65:37",
+    "value": "2120"
+   }
+  ],
+  "proof_t": 1910.01
+ },
+ {
+  "card": "C080",
+  "role": "level_designer",
+  "item": "new_mechanic",
+  "t_start": 1238.5,
+  "t_end": 1258.5,
+  "level": "15",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Shuffle booster intro L15: 'Shuffle the pigs in queues!'",
+  "fields": [
+   {
+    "name": "type",
+    "value": "booster"
+   }
+  ],
+  "proof_t": 1239.82
+ },
+ {
+  "card": "C081",
+  "role": "game_designer",
+  "item": "feature_first_use",
+  "t_start": 73.5,
+  "t_end": 77.0,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Locked-feature toasts on the map: 'Reach Level 76 to unlock Medal Rush!' (shop screen ~1:13), 'Reach Level 13 to unlock Fire Quest!' (~1:16), 'Reach Level 18 to unlock Daily Rewards!' (6:50). Map also shows milestone nodes L18 gift, L36 key, L71 chest, L76 pig-medal.",
+  "fields": [
+   {
+    "name": "Medal Rush",
+    "value": "L76"
+   },
+   {
+    "name": "Fire Quest",
+    "value": "L13 (read from small frame, medium confidence)"
+   },
+   {
+    "name": "Daily Rewards",
+    "value": "L18"
+   }
+  ],
+  "proof_t": 73.54
+ },
+ {
+  "card": "C082",
+  "role": "monetization",
+  "item": "offer",
+  "t_start": 3388.01,
+  "t_end": null,
+  "level": "26",
+  "evidence": "read",
+  "confidence": 0.6,
+  "summary": "Level 26 completion popup ('LEVEL 26 COMPLETED! REWARDS') fades in at 3388.01s with a base 40-gold reward, a Continue button, and the unexplained 80 option with a purple box icon. Gold reads 2000. The 80 option was not used; its price and nature remain unknown.",
+  "fields": [
+   {
+    "name": "base_reward",
+    "value": "40 gold"
+   },
+   {
+    "name": "option_label",
+    "value": "80 with purple box/coin icon"
+   },
+   {
+    "name": "option_price",
+    "value": "unknown"
+   },
+   {
+    "name": "shown_by",
+    "value": "player level completion (not a timer or ad)"
+   },
+   {
+    "name": "used",
+    "value": "no"
+   }
+  ],
+  "proof_t": 3388.01
+ },
+ {
+  "card": "C083",
+  "role": "producer",
+  "item": "progress_point",
+  "t_start": 3476.03,
+  "t_end": 3711.02,
+  "level": "27",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Level 27 board in play (pineapple pixel art) with gold 2040 and ammo 5/5 at the start; the board runs about 235s with no reload or title screen seen.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "2040"
+   },
+   {
+    "name": "ammo_at_start",
+    "value": "5/5"
+   },
+   {
+    "name": "board_time_approx",
+    "value": "235s"
+   }
+  ],
+  "proof_t": 3476.03
+ },
+ {
+  "card": "C084",
+  "role": "economy_designer",
+  "item": "shortage",
+  "t_start": 0.0,
+  "t_end": 3949.0,
+  "level": null,
+  "evidence": "inferred",
+  "confidence": 0.8,
+  "summary": "No shortage of lives or coins seen in 65 min: 0 fails, lives never dropped below 5, coins never needed.",
+  "fields": [
+   {
+    "name": "life lost",
+    "value": "never"
+   },
+   {
+    "name": "coin shortage",
+    "value": "never"
+   }
+  ],
+  "proof_t": 3937.02
+ },
+ {
+  "card": "C085",
+  "role": "monetization",
+  "item": "price_point",
+  "t_start": 63.03,
+  "t_end": 76.04,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Largest gold pack: 100,000 gold for USD 99.99.",
+  "fields": [
+   {
+    "name": "contents",
+    "value": "100,000 gold"
+   },
+   {
+    "name": "price",
+    "value": "USD 99.99"
+   }
+  ],
+  "proof_t": 63.43
+ },
+ {
+  "card": "C086",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 398.03,
+  "t_end": 401.51,
+  "level": "7",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "A 'New Feature' popup announces the Surprise Pig unlocked (a pig with hidden features) at 398.03s, with a Continue button; no price or currency cost is shown.",
+  "fields": [
+   {
+    "name": "unlock",
+    "value": "Surprise Pig"
+   },
+   {
+    "name": "cost",
+    "value": "none shown"
+   },
+   {
+    "name": "button",
+    "value": "Continue"
+   }
+  ],
+  "proof_t": 399.23
+ },
+ {
+  "card": "C087",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 224.01,
+  "t_end": 225.03,
+  "level": "4",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "After the Level 4 completion popup is dismissed, a full-screen Pixel Flow splash with 'Loading' appears at the bottom (224.01s to at least 225.03s). No ad, offer, or shop is visible.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "full-screen loading splash after Level 4 completion"
+   },
+   {
+    "name": "monetization_shown",
+    "value": "none (no ad, offer, or shop)"
+   },
+   {
+    "name": "next_expected",
+    "value": "Level 5 start (not yet seen)"
+   }
+  ],
+  "proof_t": 224.01
+ },
+ {
+  "card": "C088",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 3471.5,
+  "t_end": 3474.0,
+  "level": "27",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Main menu at level 27 start (Hard path 27-29) with Play button; Level 26 tally completes: HUD gold ticks from 2000 to 2040, confirming the 40-gold Level 26 payout.",
+  "fields": [
+   {
+    "name": "gold_before",
+    "value": "2000"
+   },
+   {
+    "name": "gold_after",
+    "value": "2040"
+   },
+   {
+    "name": "reward",
+    "value": "40 gold"
+   },
+   {
+    "name": "path_nodes",
+    "value": "27, 28, 29 (Hard marker on 29)"
+   },
+   {
+    "name": "hearts",
+    "value": "5 (MAX)"
+   },
+   {
+    "name": "menu_label",
+    "value": "Very Hard banner above path"
+   },
+   {
+    "name": "locked_icons",
+    "value": "Level 36 (top right), Medal Rush Level 76 (stopwatch), Fire Quest top-left"
+   }
+  ],
+  "proof_t": 3474.0
+ },
+ {
+  "card": "C089",
+  "role": "monetization",
+  "item": "price_point",
+  "t_start": 75.3,
+  "t_end": null,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Gold pack ladder USD 1.99 / 7.99 / 14.99 / 28.99 / 54.99 / 99.99 for 1k / 5k / 10k / 25k / 50k / 100k coins; per-1000 price falls from 1.99 to 1.00",
+  "fields": [
+   {
+    "name": "currency",
+    "value": "USD"
+   }
+  ],
+  "proof_t": 75.31
+ },
+ {
+  "card": "C090",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 828.02,
+  "t_end": 830.52,
+  "level": "11",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Main menu after the Level 10 completion: the 40-gold reward settles, gold counter climbs from 1360 to 1400 (coins fly in 829s, reads 1400 with + button at 830.52s). The 80-gold option on the Level 10 popup was not used.",
+  "fields": [
+   {
+    "name": "gold_before",
+    "value": "1360"
+   },
+   {
+    "name": "gold_after",
+    "value": "1400"
+   },
+   {
+    "name": "reward_taken",
+    "value": "40 (base reward)"
+   },
+   {
+    "name": "80_option_taken",
+    "value": "no (inferred from gold total)"
+   },
+   {
+    "name": "lives",
+    "value": "5 MAX"
+   }
+  ],
+  "proof_t": 830.52
+ },
+ {
+  "card": "C091",
+  "role": "producer",
+  "item": "other",
+  "t_start": 11.52,
+  "t_end": 12.03,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Privacy Policy consent popup must be accepted with Continue before the app proceeds; appears 11.52s to 12.03s.",
+  "fields": [
+   {
+    "name": "gate",
+    "value": "affirm privacy policy, press Continue"
+   }
+  ],
+  "proof_t": 11.52
+ },
+ {
+  "card": "C092",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 2759.0,
+  "t_end": 2761.03,
+  "level": "23",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Black screen at 2759.00s, then Pixel Flow title splash with Loading bar at 2759.51s, 2759.62s and 2761.03s; the game is reloading after the Hero Wars ad sequence. No gold, lives or energy value is visible, so the Level 23 reward and settled gold cannot be read here.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "title splash with Loading bar"
+   },
+   {
+    "name": "visible_currency",
+    "value": "none"
+   }
+  ],
+  "proof_t": 2761.03
+ },
+ {
+  "card": "C093",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 3902.5,
+  "t_end": 3931.0,
+  "level": "28",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Interstitial #10 after L28: ~28s Hero Wars ad, opened Play Store page (Hero Wars: Alliance RPG Legend)",
+  "fields": [
+   {
+    "name": "duration",
+    "value": "~28s"
+   },
+   {
+    "name": "app",
+    "value": "Hero Wars: Alliance"
+   }
+  ],
+  "proof_t": 3924.02
+ },
+ {
+  "card": "C094",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 343.5,
+  "t_end": null,
+  "level": "6",
+  "evidence": "read",
+  "confidence": 0.6,
+  "summary": "After the Level 6 tally, a popup titled 'Add Tray' appears (subtitle 'Add extra tray to conveyor') with a green CLAIM button, over the faded title background that still reads 'Loading...'. This looks like a reward or feature unlock for an extra conveyor tray.",
+  "fields": [
+   {
+    "name": "reward",
+    "value": "Add Tray (extra tray added to conveyor)"
+   },
+   {
+    "name": "button",
+    "value": "CLAIM"
+   },
+   {
+    "name": "screen_state",
+    "value": "Still loading behind the popup"
+   }
+  ],
+  "proof_t": 343.52
+ },
+ {
+  "card": "C095",
+  "role": "producer",
+  "item": "timer",
+  "t_start": 1662.0,
+  "t_end": 3471.0,
+  "level": "18",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Infinite-lives timer 30 min from Daily Reward day 1 (29m56s at 27:41 to 0 at 57:50)",
+  "fields": [
+   {
+    "name": "duration",
+    "value": "30 min"
+   }
+  ],
+  "proof_t": 1662.52
+ },
+ {
+  "card": "C096",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 1984.52,
+  "t_end": 2009.01,
+  "level": "20",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "After the Level 20 result and a reload, a full-screen playable ad for Block Loop Shooter (Brave HK Limited) runs with its own gameplay and an IQ:100 HUD. It is not Pixel Flow, and no Pixel Flow gold, lives or reward is visible.",
+  "fields": [
+   {
+    "name": "ad_title",
+    "value": "Block Loop Shooter"
+   },
+   {
+    "name": "advertiser",
+    "value": "Brave HK Limited"
+   },
+   {
+    "name": "ad_type",
+    "value": "video/playable, full screen"
+   },
+   {
+    "name": "pixel_flow_currency_visible",
+    "value": "none"
+   },
+   {
+    "name": "reward_to_player",
+    "value": "none visible"
+   }
+  ],
+  "proof_t": 2001.51
+ },
+ {
+  "card": "C097",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 3476.0,
+  "t_end": 3712.0,
+  "level": "27",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L27 win ~236s (longest level); pineapple with sunglasses board",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~236s"
+   }
+  ],
+  "proof_t": 3479.4
+ },
+ {
+  "card": "C098",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 2781.5,
+  "t_end": 2783.0,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.6,
+  "summary": "Menu idle at Level 24 after shop visit; title reload with Loading label begins at 2761s-2761.6s earlier and the menu returns with no tutorial or level start by 2783s; Play button pressed-looking at 2783s but no level start visible at section end.",
+  "fields": [
+   {
+    "name": "state",
+    "value": "menu idle, Play pressed-looking at section end"
+   }
+  ],
+  "proof_t": 2783.02
+ },
+ {
+  "card": "C099",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 915.5,
+  "t_end": 918.62,
+  "level": "12",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Main menu idle at level 12 after the Level 11 reload: Play button, hearts 5 (MAX), gold 1400, path nodes 12-14. A Loading label sits over the bottom bar at 915.5s. Locked icons unchanged: Level 36 (top right), Daily Rewards Level 18 (gift), Medal Rush Level 76 (stopwatch), Fire Quest at top left (hard to read). No tutorial arrow or forced tap.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "1400"
+   },
+   {
+    "name": "hearts",
+    "value": "5 (MAX)"
+   },
+   {
+    "name": "path_nodes",
+    "value": "12, 13, 14"
+   },
+   {
+    "name": "locks",
+    "value": "Lv36 top right, Daily Rewards Lv18, Medal Rush Lv76, Fire Quest top left (Lv71 earlier reading)"
+   }
+  ],
+  "proof_t": 915.61
+ },
+ {
+  "card": "C100",
+  "role": "monetization",
+  "item": "offer",
+  "t_start": 1910.0,
+  "t_end": 1911.0,
+  "level": "20",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "No Ads Bundle (purple) USD 11.99: 1,000 coins, 1 each of 4 boosters, 1h infinite lives; shown inside shop only",
+  "fields": [
+   {
+    "name": "price",
+    "value": "USD 11.99"
+   },
+   {
+    "name": "forced",
+    "value": "no - player opened shop"
+   },
+   {
+    "name": "timer",
+    "value": "none"
+   }
+  ],
+  "proof_t": 1910.01
+ },
+ {
+  "card": "C101",
+  "role": "game_designer",
+  "item": "core_and_meta",
+  "t_start": 1726.0,
+  "t_end": 1731.53,
+  "level": "18",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Level 18 post-win tally on the main menu: HUD gold climbs 1680 to 1681 (1728.31s), 1691 (1729.21s) and 1720 (1731.53s) as coins fly in from the completion reward, confirming the 40-gold Level 18 payout.",
+  "fields": [
+   {
+    "name": "gold_before",
+    "value": "1680"
+   },
+   {
+    "name": "gold_after",
+    "value": "1720"
+   },
+   {
+    "name": "reward",
+    "value": "40 gold"
+   }
+  ],
+  "proof_t": 1731.53
+ },
+ {
+  "card": "C102",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 1742.73,
+  "t_end": 1849.91,
+  "level": "19",
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Level 19 powerup bar shows four buttons with badge 1 each during play; no price or currency shown.",
+  "fields": [
+   {
+    "name": "powerup_badges",
+    "value": "1 on each of four buttons"
+   },
+   {
+    "name": "price",
+    "value": "not shown"
+   }
+  ],
+  "proof_t": 1733.63
+ },
+ {
+  "card": "C103",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 915.5,
+  "t_end": 918.62,
+  "level": "11",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Level 11 reward credited: gold counter reads 1400 at 915.61s and 1440 at 918.62s (+40), so the Level 11 win reward landed. Main menu shows nodes 12 to 14 with a Play button; hearts 5 MAX.",
+  "fields": [
+   {
+    "name": "gold_before",
+    "value": "1400"
+   },
+   {
+    "name": "gold_after",
+    "value": "1440"
+   },
+   {
+    "name": "reward",
+    "value": "40 gold"
+   },
+   {
+    "name": "hearts",
+    "value": "5 MAX"
+   }
+  ],
+  "proof_t": 918.62
+ },
+ {
+  "card": "C104",
+  "role": "producer",
+  "item": "progress_point",
+  "t_start": 233.03,
+  "t_end": 236.0,
+  "level": "5",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Map screen after the 231.5s reload: current position is level 5 with Play, levels 6 and 7 above it, gold 1160, 5 hearts shown with MAX, no level-complete popup.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "1160"
+   },
+   {
+    "name": "hearts",
+    "value": "5"
+   },
+   {
+    "name": "next_action",
+    "value": "Play (level 5)"
+   }
+  ],
+  "proof_t": 233.03
+ },
+ {
+  "card": "C105",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 840.0,
+  "t_end": 912.5,
+  "level": "11",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L11 win ~73s; yellow/blue bunny-face board",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~73s"
+   }
+  ],
+  "proof_t": 855.73
+ },
+ {
+  "card": "C106",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 2422.5,
+  "t_end": 2459.5,
+  "level": "22",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Interstitial #4 after L22: ~37s Temu video ad (talking dog/cat); tapped through to Chrome then Temu store page",
+  "fields": [
+   {
+    "name": "type",
+    "value": "interstitial"
+   },
+   {
+    "name": "duration",
+    "value": "~37s"
+   },
+   {
+    "name": "app",
+    "value": "Temu"
+   }
+  ],
+  "proof_t": 2429.03
+ },
+ {
+  "card": "C107",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 2034.01,
+  "t_end": 2189.01,
+  "level": "21",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Level 21 attempt (red panda pixel board, gold 1800) runs from about 2034s to 2189s; the board is cleared by 2188.8s and the tray is back at 5/5, but no LEVEL COMPLETED or fail screen is shown by the section end at 2189.01s.",
+  "fields": [
+   {
+    "name": "gold_before",
+    "value": "1800"
+   },
+   {
+    "name": "tray_start",
+    "value": "5/5"
+   },
+   {
+    "name": "board",
+    "value": "red panda pixel picture, full at start"
+   },
+   {
+    "name": "result_in_section",
+    "value": "none shown; win likely from earlier pattern, unconfirmed"
+   },
+   {
+    "name": "difficulty_label",
+    "value": "Hard tag seen on main menu at 2021s (level 21 to 23 path)"
+   }
+  ],
+  "proof_t": 2189.01
+ },
+ {
+  "card": "C108",
+  "role": "game_designer",
+  "item": "tutorial_step",
+  "t_start": 85.5,
+  "t_end": 94.0,
+  "level": "1",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "L1 forced step 2: 'The piggy has remaining ammo. You can use it!' hand points to a pig that returned to the queue slot with 11 ammo left",
+  "fields": [
+   {
+    "name": "forced",
+    "value": "yes - hand on the returned pig"
+   },
+   {
+    "name": "teaches",
+    "value": "pigs with leftover ammo return to the 5-slot holding row and can be re-sent"
+   }
+  ],
+  "proof_t": 86.11
+ },
+ {
+  "card": "C109",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 3469.51,
+  "t_end": 3471.5,
+  "level": "26",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Black screen at 3469.51s after the Hero Wars Play Store card, then the Pixel Flow title with a Loading label appears at 3470.02s and remains through 3471.03s; the game is back on the title reload, with no menu, tutorial or Level 26 tally visible.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "Pixel Flow title with Loading label"
+   },
+   {
+    "name": "hud_gold",
+    "value": "not visible"
+   }
+  ],
+  "proof_t": 3470.02
+ },
+ {
+  "card": "C110",
+  "role": "producer",
+  "item": "timer",
+  "t_start": 1895.01,
+  "t_end": 1915.52,
+  "level": "20",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Unlimited lives countdown from the Day 1 daily reward: 26m 4s at 1895.01s, 25m 56s at 1902.00s, 25m 43s at 1915.52s.",
+  "fields": [
+   {
+    "name": "remaining_at_start",
+    "value": "26m 4s"
+   },
+   {
+    "name": "remaining_at_end",
+    "value": "25m 43s"
+   }
+  ],
+  "proof_t": 1915.52
+ },
+ {
+  "card": "C111",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 130.52,
+  "t_end": 132.51,
+  "level": "2",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Level 2 completes with a 'LEVEL 2 COMPLETED!' popup showing a Rewards panel with 40 gold and a Continue button. No ad, offer, or timer on this screen. Gold counter reads 1040 before the reward and is 1077 by 132.51s as coins fly in.",
+  "fields": [
+   {
+    "name": "reward",
+    "value": "40 gold"
+   },
+   {
+    "name": "gold_before",
+    "value": "1040"
+   },
+   {
+    "name": "gold_during_reward_animation",
+    "value": "1077 at 132.51s"
+   },
+   {
+    "name": "screen",
+    "value": "Level 2 completed popup, Continue button"
+   },
+   {
+    "name": "ad",
+    "value": "none"
+   },
+   {
+    "name": "offer",
+    "value": "none"
+   }
+  ],
+  "proof_t": 132.51
+ },
+ {
+  "card": "C112",
+  "role": "economy_designer",
+  "item": "balance_reading",
+  "t_start": 408.03,
+  "t_end": 415.53,
+  "level": "8",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Gold reads 1280 in the top bar on the main map (Level 8 node with Play button) and stays 1280 through the whole section, with no spend or gain.",
+  "fields": [
+   {
+    "name": "currency",
+    "value": "gold"
+   },
+   {
+    "name": "balance",
+    "value": "1280"
+   },
+   {
+    "name": "lives",
+    "value": "5 MAX"
+   }
+  ],
+  "proof_t": 408.03
+ },
+ {
+  "card": "C113",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 1649.0,
+  "t_end": 1662.0,
+  "level": "18",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Daily Rewards unlocked after L17 (map shows BONUS gift with arrow); first opening shows 7-day calendar with streak markers day 8/15/23 (booster x1 / 300 coins / 6h lives)",
+  "fields": [
+   {
+    "name": "unlock level",
+    "value": "18 (toast read earlier: 'Reach Level 18 to unlock Daily Rewards!')"
+   },
+   {
+    "name": "forced",
+    "value": "yes - arrow points to the BONUS icon, 'Tap to Continue'"
+   },
+   {
+    "name": "tooltip",
+    "value": "Log in daily and collect your rewards! Keep your streak going to reach better rewards."
+   }
+  ],
+  "proof_t": 1659.81
+ },
+ {
+  "card": "C114",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 225.5,
+  "t_end": 233.0,
+  "level": "5",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "L5 attempt 1: opened Settings and tapped Return Home after ~6s (quit)",
+  "fields": [
+   {
+    "name": "result",
+    "value": "quit"
+   },
+   {
+    "name": "how",
+    "value": "Settings > Return Home (Restart Level also offered)"
+   },
+   {
+    "name": "board",
+    "value": "concentric orange/green/purple squares"
+   }
+  ],
+  "proof_t": 229.12
+ },
+ {
+  "card": "C115",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 1896.53,
+  "t_end": 1906.03,
+  "level": "19",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "A No Ads offer popup (USD 7.99 'Remove all intrusive ads forever') appears over the main menu at about 1896.5s, stays up to about 1905.5s and is closed by 1906.03s. No purchase is visible.",
+  "fields": [
+   {
+    "name": "offer",
+    "value": "No Ads"
+   },
+   {
+    "name": "price",
+    "value": "USD 7.99"
+   },
+   {
+    "name": "outcome",
+    "value": "closed, no purchase visible"
+   }
+  ],
+  "proof_t": 1902.0
+ },
+ {
+  "card": "C116",
+  "role": "economy_designer",
+  "item": "source",
+  "t_start": 344.0,
+  "t_end": 1678.0,
+  "level": "7",
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Booster allotment: each booster unlock gives 1 free use (counter '1' on booster icons: Add Tray L7, Hand L12, Shuffle L15, Super Pig L18)",
+  "fields": [
+   {
+    "name": "count",
+    "value": "1 each shown"
+   }
+  ],
+  "proof_t": 2052.52
+ },
+ {
+  "card": "C117",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 1238.5,
+  "t_end": 1358.0,
+  "level": "15",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L15 win ~120s; goldfish in bowl board; Shuffle booster intro",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~120s"
+   },
+   {
+    "name": "booster",
+    "value": "Shuffle"
+   }
+  ],
+  "proof_t": 1264.02
+ },
+ {
+  "card": "C118",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 238.43,
+  "t_end": 239.52,
+  "level": "5",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Play pressed on the main menu at about 238.4s; the Start tab shows Loading and a full-screen Pixel Flow splash with 'Loading' appears at 239.0s. No ad, offer, or shop appears.",
+  "fields": [
+   {
+    "name": "trigger",
+    "value": "Play button"
+   },
+   {
+    "name": "transition",
+    "value": "menu to full-screen splash to level load"
+   },
+   {
+    "name": "monetization_shown",
+    "value": "none"
+   }
+  ],
+  "proof_t": 239.01
+ },
+ {
+  "card": "C119",
+  "role": "economy_designer",
+  "item": "sink",
+  "t_start": 2034.0,
+  "t_end": 3938.0,
+  "level": "21",
+  "evidence": "inferred",
+  "confidence": 0.75,
+  "summary": "No coin spending observed: coin counter only rises. Boosters used from L21 without any coin deduction; shop purchases never made.",
+  "fields": [
+   {
+    "name": "coins spent",
+    "value": "0"
+   },
+   {
+    "name": "balance",
+    "value": "1800 before L21 -> 1800 after (only +40)"
+   }
+  ],
+  "proof_t": 2189.63
+ },
+ {
+  "card": "C120",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 2785.0,
+  "t_end": 2961.0,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L24 (labelled Hard) win ~177s; corgi board, purple-themed UI frame; boosters used",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~177s"
+   },
+   {
+    "name": "difficulty_label",
+    "value": "Hard"
+   }
+  ],
+  "proof_t": 2809.21
+ },
+ {
+  "card": "C121",
+  "role": "producer",
+  "item": "timer",
+  "t_start": 3056.01,
+  "t_end": 3157.51,
+  "level": "25",
+  "evidence": "inferred",
+  "confidence": 0.8,
+  "summary": "Level 25 board time runs from about 3056s to at least 3157.5s (about 100s) with no title or loading reload seen in this section.",
+  "fields": [
+   {
+    "name": "duration_s",
+    "value": "about 100"
+   }
+  ],
+  "proof_t": 3157.51
+ },
+ {
+  "card": "C122",
+  "role": "producer",
+  "item": "key_finding",
+  "t_start": 3470.02,
+  "t_end": null,
+  "level": "26",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Level 26 gold (2000, 40 plus 80 reward) is still uncollected at 3471s. Next expected: title reload finishes, then map with Level 26 Play and gold collection.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "2000 uncollected"
+   },
+   {
+    "name": "lives",
+    "value": "unlimited timer near expiry"
+   }
+  ],
+  "proof_t": 3471.03
+ },
+ {
+  "card": "C123",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 2196.0,
+  "t_end": 2222.5,
+  "level": "21",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Interstitial #3 after L21: ~26s Total Battle: War Strategy; tapped to Play Store at 36:55",
+  "fields": [
+   {
+    "name": "type",
+    "value": "interstitial"
+   },
+   {
+    "name": "duration",
+    "value": "~26s"
+   },
+   {
+    "name": "app",
+    "value": "Total Battle: War Strategy"
+   }
+  ],
+  "proof_t": 2204.01
+ },
+ {
+  "card": "C124",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 1733.5,
+  "t_end": 1850.5,
+  "level": "19",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L19 win ~117s; pixel tree board",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~117s"
+   }
+  ],
+  "proof_t": 1745.91
+ },
+ {
+  "card": "C125",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 347.6,
+  "t_end": 2052.0,
+  "level": "18",
+  "evidence": "inferred",
+  "confidence": 0.8,
+  "summary": "Boosters: four slots, all unlocked by L18 (Add Tray L7, Hand L12, Shuffle L15, Super Pig L18); every unlock is a free CLAIM popup, boosters shown with count 1. Player uses boosters from L21 on",
+  "fields": [
+   {
+    "name": "unlock cadence",
+    "value": "L7, L12, L15, L18 then new pig variants at L8 and L14"
+   }
+  ],
+  "proof_t": 2052.52
+ },
+ {
+  "card": "C126",
+  "role": "level_designer",
+  "item": "difficulty_label",
+  "t_start": 2024.9,
+  "t_end": 2025.0,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "First 'Hard' tag on map at Level 24 (purple node)",
+  "fields": [
+   {
+    "name": "label",
+    "value": "Hard"
+   },
+   {
+    "name": "seen on",
+    "value": "map from 33:43 (when L23 current)"
+   }
+  ],
+  "proof_t": 2023.61
+ },
+ {
+  "card": "C127",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 289.51,
+  "t_end": 290.52,
+  "level": "5",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "After the Level 5 completion popup, a full-screen Pixel Flow splash with 'Loading' appears at 289.51s and is still showing at 290.52s and 290.52s. No ad, offer, or shop is visible. This confirms the Level 5 to next transition is the same loading splash seen after earlier levels.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "full-screen Pixel Flow splash with Loading at bottom"
+   },
+   {
+    "name": "monetization_shown",
+    "value": "none"
+   }
+  ],
+  "proof_t": 289.51
+ },
+ {
+  "card": "C128",
+  "role": "producer",
+  "item": "progress_point",
+  "t_start": 79.0,
+  "t_end": null,
+  "level": "1",
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Level 1 started at 1:19 (first 79s were boot, privacy consent, username/avatar, shop/settings browsing)",
+  "fields": [
+   {
+    "name": "elapsed",
+    "value": "1:19"
+   }
+  ],
+  "proof_t": 80.02
+ },
+ {
+  "card": "C129",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 1667.0,
+  "t_end": 1721.0,
+  "level": "18",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L18 win ~55s; Super Pig intro; blue/pink/cyan board",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~55s"
+   },
+   {
+    "name": "booster",
+    "value": "Super Pig (select a colour to shoot with super powers)"
+   }
+  ],
+  "proof_t": 1677.3
+ },
+ {
+  "card": "C130",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 642.51,
+  "t_end": 644.0,
+  "level": "9",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Level 9 gold tally finishes off-screen; the game then shows the Pixel Flow title with a 'Loading' label, the same reload-after-Continue pattern as after every earlier level.",
+  "fields": [
+   {
+    "name": "reward_level_9",
+    "value": "40 gold"
+   },
+   {
+    "name": "hud_gold_at_642s",
+    "value": "1332 (counting toward expected 1360)"
+   },
+   {
+    "name": "screen",
+    "value": "Pixel Flow title with Loading label, no menu, tutorial or level visible"
+   }
+  ],
+  "proof_t": 643.53
+ },
+ {
+  "card": "C131",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 3722.5,
+  "t_end": 3756.0,
+  "level": "27",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Interstitial #9 after L27: ~33s Hero Wars ad (rescue-puzzle creative), opened Play Store",
+  "fields": [
+   {
+    "name": "duration",
+    "value": "~33s"
+   },
+   {
+    "name": "app",
+    "value": "Hero Wars: Alliance"
+   }
+  ],
+  "proof_t": 3728.52
+ },
+ {
+  "card": "C132",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 2965.5,
+  "t_end": null,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Interstitial after the Level 24 (Hard) completion: loading splash at 2965.01s, screen goes black at 2965.52s, then an app-store style end card with a green Install button at 2966.03s. Looks like a game-shown install ad with no reward or player choice visible yet.",
+  "fields": [
+   {
+    "name": "ad_type",
+    "value": "interstitial (install ad, likely game-shown)"
+   },
+   {
+    "name": "trigger",
+    "value": "Level 24 (Hard) completion popup, Continue pressed"
+   },
+   {
+    "name": "reward",
+    "value": "none visible"
+   },
+   {
+    "name": "skip_control",
+    "value": "not visible in these frames"
+   },
+   {
+    "name": "end_card",
+    "value": "green Install button"
+   }
+  ],
+  "proof_t": 2966.03
+ },
+ {
+  "card": "C133",
+  "role": "level_designer",
+  "item": "new_mechanic",
+  "t_start": 1181.03,
+  "t_end": 1185.52,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "New Feature popup unlocks the Connected Pig ('Connected Pig unlocked! They move together!') with a Continue button; the popup fades in from 1181.03s and is still open at 1185.52s with no Continue tap visible.",
+  "fields": [
+   {
+    "name": "mechanic",
+    "value": "Connected Pig"
+   },
+   {
+    "name": "description",
+    "value": "They move together!"
+   },
+   {
+    "name": "popup_button",
+    "value": "Continue"
+   },
+   {
+    "name": "open_until_s",
+    "value": "1185.52+ (no tap visible)"
+   }
+  ],
+  "proof_t": 1182.62
+ },
+ {
+  "card": "C134",
+  "role": "producer",
+  "item": "key_finding",
+  "t_start": 408.03,
+  "t_end": 415.53,
+  "level": "8",
+  "evidence": "inferred",
+  "confidence": 0.75,
+  "summary": "From 408 to 416s the player still has not played Level 8; the time is spent on the map, a locked-feature tooltip and shop browsing, with no purchase and no reload seen. Map is back with Play at 415.53s.",
+  "fields": [
+   {
+    "name": "gameplay_since_start",
+    "value": "none beyond level 1 to 7 wins"
+   },
+   {
+    "name": "gold",
+    "value": "1280 unchanged"
+   },
+   {
+    "name": "hearts",
+    "value": "5 MAX, never spent"
+   }
+  ],
+  "proof_t": 415.53
+ },
+ {
+  "card": "C135",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 927.0,
+  "t_end": 936.5,
+  "level": "12",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Hand booster unlocked at L12: popup 'Hand - Pick any pig or item in the queue' CLAIM, then pointer 'Tap your powerup!' forces first use",
+  "fields": [
+   {
+    "name": "type",
+    "value": "booster (slot Lv12)"
+   },
+   {
+    "name": "forced",
+    "value": "yes - CLAIM + pointing hand at the booster button"
+   }
+  ],
+  "proof_t": 929.52
+ },
+ {
+  "card": "C136",
+  "role": "producer",
+  "item": "session_break",
+  "t_start": 0.0,
+  "t_end": 35.0,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Recording opens with the Loom recorder splash (0:00-0:12), then game boot; first-launch privacy consent 'Continue' at 0:28 and ~20s of loading before home screen at 0:35",
+  "fields": [
+   {
+    "name": "boot",
+    "value": "35s from launch to home map"
+   }
+  ],
+  "proof_t": 28.62
+ },
+ {
+  "card": "C137",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 2964.32,
+  "t_end": 2964.51,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Level 24 base reward: popup shows a trophy with wings glow at 2964.32s, Continue button highlighted green; no ad, interstitial, or shop appears in these frames.",
+  "fields": [
+   {
+    "name": "gold_before",
+    "value": "1920"
+   },
+   {
+    "name": "continue_pressed",
+    "value": "not visible yet"
+   }
+  ],
+  "proof_t": 2964.51
+ },
+ {
+  "card": "C138",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 79.0,
+  "t_end": 97.0,
+  "level": "1",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "L1 win in ~15s: tutorial; 2 colour regions, pigs 40 ammo; 5-slot queue, conveyor cap 5/5",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~15s"
+   },
+   {
+    "name": "goal",
+    "value": "clear all pixels by sending piggies (ammo = number on pig)"
+   },
+   {
+    "name": "limits",
+    "value": "no moves/time; 5 queue slots, 5 on conveyor"
+   },
+   {
+    "name": "blockers",
+    "value": "none"
+   }
+  ],
+  "proof_t": 80.02
+ },
+ {
+  "card": "C139",
+  "role": "monetization",
+  "item": "shop_visit",
+  "t_start": 3937.0,
+  "t_end": 3944.0,
+  "level": "31",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Later shop visits (24:35, 33:46, 41:19, 46:12, 50:50, 65:37) show unchanged catalog: NO ADS 7.99 (Popular), 6 gold packs, No Ads Bundle 11.99, Small 9.99, Medium 19.99, Ultra 34.99; no limited-time timers or first-purchase discount",
+  "fields": [
+   {
+    "name": "timers",
+    "value": "none on offers"
+   },
+   {
+    "name": "purchases",
+    "value": "none made"
+   }
+  ],
+  "proof_t": 3943.0
+ },
+ {
+  "card": "C140",
+  "role": "economy_designer",
+  "item": "source",
+  "t_start": 1659.8,
+  "t_end": 1664.0,
+  "level": "18",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Daily Rewards Day 1 gave 30 minutes of infinite lives (heart shows infinity + 29m56s). Calendar preview: milestone ticks day 8 (booster x1), 15 (300 coins), 23 (6h infinite lives).",
+  "fields": [
+   {
+    "name": "day 1 reward",
+    "value": "30m infinite lives"
+   },
+   {
+    "name": "streak rewards",
+    "value": "d8: booster x1, d15: 300 coins, d23: 6h lives"
+   }
+  ],
+  "proof_t": 1661.51
+ },
+ {
+  "card": "C141",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 1473.0,
+  "t_end": 1474.8,
+  "level": "16",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Shop opened from bottom nav at about 1473s (repeat visit, not first use): six Gold Packs from 1,000 for USD 1.99 to 100,000 for USD 99.99, HUD gold 1640. Closed after about 1s and the menu returns.",
+  "fields": [
+   {
+    "name": "packs",
+    "value": "1000 USD1.99; 5000 USD7.99; 10000 USD14.99; 25000 USD28.99; 50000 USD54.99; 100000 USD99.99"
+   },
+   {
+    "name": "first_use",
+    "value": "no"
+   }
+  ],
+  "proof_t": 1473.5
+ },
+ {
+  "card": "C142",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 3902.5,
+  "t_end": 3931.0,
+  "level": "28",
+  "evidence": "inferred",
+  "confidence": 0.75,
+  "summary": "Level 28 reward credit still not seen; the game is replaced by the Hero Wars ad chain that followed the Level 28 win (gold 2080 before credit, expected 2120).",
+  "fields": [
+   {
+    "name": "gold_before_credit",
+    "value": "2080"
+   },
+   {
+    "name": "expected_gold_after_credit",
+    "value": "2120"
+   }
+  ],
+  "proof_t": 3902.5
+ },
+ {
+  "card": "C143",
+  "role": "economy_designer",
+  "item": "source",
+  "t_start": 809.5,
+  "t_end": 3899.0,
+  "level": "10",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Optional rewarded-ad doubler on result screen from L10: button '80 x2' (watch ad to get 80 instead of 40). Never tapped in the recording.",
+  "fields": [
+   {
+    "name": "reward",
+    "value": "coins 40 -> 80"
+   },
+   {
+    "name": "taken",
+    "value": "no"
+   }
+  ],
+  "proof_t": 809.51
+ },
+ {
+  "card": "C144",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 3391.0,
+  "t_end": 3469.5,
+  "level": "26",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Interstitial #8 after L26: ~78s Hero Wars ad (cave cart creative)",
+  "fields": [
+   {
+    "name": "duration",
+    "value": "~78s"
+   },
+   {
+    "name": "app",
+    "value": "Hero Wars"
+   }
+  ],
+  "proof_t": 3396.52
+ },
+ {
+  "card": "C145",
+  "role": "game_designer",
+  "item": "feature_first_use",
+  "t_start": 37.0,
+  "t_end": 78.0,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "First visit of shop (1:07) and settings (1:13) from the home map before the first level; player also set a username/avatar (0:37-0:59)",
+  "fields": [
+   {
+    "name": "username",
+    "value": "ortnox"
+   },
+   {
+    "name": "profile",
+    "value": "Edit Profile avatar grid"
+   }
+  ],
+  "proof_t": 50.13
+ },
+ {
+  "card": "C146",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 2484.02,
+  "t_end": 2656.02,
+  "level": "23",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Level 23 attempt in progress from 2484.02s to 2656.02s: concentric orange/purple pixel board, tray 5/5 at start, gold 1880, queued pig ammo 40, 20, 20. Board is nearly cleared by 2656.02s with tray 5/5, but no LEVEL COMPLETED or fail screen is shown by section end.",
+  "fields": [
+   {
+    "name": "gold_before_reward",
+    "value": "1880"
+   },
+   {
+    "name": "tray_at_start",
+    "value": "5/5"
+   },
+   {
+    "name": "result_by_section_end",
+    "value": "not shown"
+   },
+   {
+    "name": "board_at_end",
+    "value": "nearly empty, one block left"
+   },
+   {
+    "name": "difficulty_label_seen",
+    "value": "none on Level 23 (Hard tag is on Level 24 per menu)"
+   }
+  ],
+  "proof_t": 2656.02
+ },
+ {
+  "card": "C147",
+  "role": "level_designer",
+  "item": "difficulty_label",
+  "t_start": 3472.0,
+  "t_end": 3472.8,
+  "level": "29",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Level 29 'Hard' and Level 30 'Very Hard' tags on map",
+  "fields": [
+   {
+    "name": "labels",
+    "value": "L28 Hard, L29 Hard, L30 Very Hard"
+   }
+  ],
+  "proof_t": 3472.52
+ },
+ {
+  "card": "C148",
+  "role": "monetization",
+  "item": "offer",
+  "t_start": 1896.0,
+  "t_end": 1906.0,
+  "level": "20",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "NO ADS popup auto-opens on return from first ad: 'Remove all intrusive ads forever! Play without internet connection! Keep optional ads for rewards!' USD 7.99; a map NO ADS icon appears under L18 chest column at the same time",
+  "fields": [
+   {
+    "name": "title",
+    "value": "NO ADS"
+   },
+   {
+    "name": "price",
+    "value": "USD 7.99"
+   },
+   {
+    "name": "contents",
+    "value": "remove interstitials, offline play, keeps rewarded ads"
+   },
+   {
+    "name": "forced",
+    "value": "yes (game showed it); reopened by player at 31:45"
+   },
+   {
+    "name": "timer",
+    "value": "none"
+   }
+  ],
+  "proof_t": 1896.82
+ },
+ {
+  "card": "C149",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 1238.5,
+  "t_end": 1258.5,
+  "level": "15",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Shuffle booster unlocked at L15 (CLAIM popup + 'Tap your powerup!' pointer): 'Shuffle the pigs in queues!'",
+  "fields": [
+   {
+    "name": "type",
+    "value": "booster (slot Lv15)"
+   },
+   {
+    "name": "forced",
+    "value": "yes"
+   }
+  ],
+  "proof_t": 1239.82
+ },
+ {
+  "card": "C150",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 2461.53,
+  "t_end": 2482.03,
+  "level": "23",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Player idles on the main menu with the Play button for Level 23 showing, gold 1880 and infinite-lives timer counting down (16m 37s to 16m 17s); no level is started in this section, and the section ends on the menu at 2482.03s.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "1880"
+   },
+   {
+    "name": "hearts",
+    "value": "5 MAX with infinity timer"
+   },
+   {
+    "name": "timer_at_start",
+    "value": "16m 37s"
+   },
+   {
+    "name": "timer_at_end",
+    "value": "16m 17s"
+   },
+   {
+    "name": "level_started",
+    "value": "none"
+   }
+  ],
+  "proof_t": 2470.22
+ },
+ {
+  "card": "C151",
+  "role": "monetization",
+  "item": "offer",
+  "t_start": 2475.0,
+  "t_end": 2476.0,
+  "level": "23",
+  "evidence": "inferred",
+  "confidence": 0.5,
+  "summary": "NO ADS popup (USD 7.99) appears again on map ~14s after the Temu ad (41:15) - second showing; closed by player",
+  "fields": [
+   {
+    "name": "price",
+    "value": "USD 7.99"
+   },
+   {
+    "name": "forced",
+    "value": "likely forced or opened by tapping NO ADS icon (not clear)"
+   }
+  ],
+  "proof_t": 2475.0
+ },
+ {
+  "card": "C152",
+  "role": "economy_designer",
+  "item": "source",
+  "t_start": 286.54,
+  "t_end": null,
+  "level": "5",
+  "evidence": "inferred",
+  "confidence": 0.5,
+  "summary": "Level 5 completion reward is likely 40 gold, following the pattern of Levels 1 to 4. The coin fly-in is not yet in view, so the amount is not confirmed.",
+  "fields": [
+   {
+    "name": "currency",
+    "value": "gold"
+   },
+   {
+    "name": "amount",
+    "value": "40 (likely)"
+   },
+   {
+    "name": "from",
+    "value": "level 5 completion"
+   }
+  ],
+  "proof_t": 286.54
+ },
+ {
+  "card": "C153",
+  "role": "economy_designer",
+  "item": "gating_resource",
+  "t_start": 35.0,
+  "t_end": 3949.0,
+  "level": null,
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Lives: capped at 5 ('MAX' shown beside heart). Refill time not shown because no life was ever lost. Heart turns to infinity with countdown while infinite-lives is active.",
+  "fields": [
+   {
+    "name": "max",
+    "value": "5"
+   },
+   {
+    "name": "refill time",
+    "value": "not observed"
+   }
+  ],
+  "proof_t": 75.31
+ },
+ {
+  "card": "C154",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 644.72,
+  "t_end": 809.0,
+  "level": "10",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Booster and powerup row at the bottom of Level 10: powerup button with count badge 1, and booster slots padlocked with labels Lv.12, Lv.15 and Lv.18; no use seen.",
+  "fields": [
+   {
+    "name": "powerup_count",
+    "value": "1"
+   },
+   {
+    "name": "locked_booster_slots",
+    "value": "Lv.12, Lv.15, Lv.18"
+   }
+  ],
+  "proof_t": 644.72
+ },
+ {
+  "card": "C155",
+  "role": "economy_designer",
+  "item": "balance_reading",
+  "t_start": 518.3,
+  "t_end": null,
+  "level": "8",
+  "evidence": "read",
+  "confidence": 0.6,
+  "summary": "Gold reads about 1285 mid-animation at 518.30s while the Level 8 reward coins fly in.",
+  "fields": [
+   {
+    "name": "currency",
+    "value": "gold"
+   },
+   {
+    "name": "balance",
+    "value": "about 1285 (rising)"
+   }
+  ],
+  "proof_t": 518.3
+ },
+ {
+  "card": "C156",
+  "role": "monetization",
+  "item": "ad",
+  "t_start": 2663.5,
+  "t_end": 2759.0,
+  "level": "23",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Interstitial #5 after L23: ~95s (longest) Hero Wars: Alliance gameplay-style ad; player tapped to Play Store at 45:50",
+  "fields": [
+   {
+    "name": "type",
+    "value": "interstitial"
+   },
+   {
+    "name": "duration",
+    "value": "~95s"
+   },
+   {
+    "name": "app",
+    "value": "Hero Wars: Alliance"
+   }
+  ],
+  "proof_t": 2699.99
+ },
+ {
+  "card": "C157",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 133.52,
+  "t_end": null,
+  "level": "2",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Still on the Pixel Flow title screen with 'Loading.' at 133.52s; the reload after each level appears to be a repeated pattern, and the screen after Continue is still not shown.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "title with Loading label"
+   }
+  ],
+  "proof_t": 133.52
+ },
+ {
+  "card": "C158",
+  "role": "producer",
+  "item": "timer",
+  "t_start": 519.0,
+  "t_end": 520.51,
+  "level": "8",
+  "evidence": "inferred",
+  "confidence": 0.7,
+  "summary": "Post-Level 8 reload ended quickly: title screen Loading was still shown at 520.00s, and the Level 9 board is visible at 520.51s, so the reload took about 1.5s.",
+  "fields": [
+   {
+    "name": "reload_wait_total",
+    "value": "about 1.5s"
+   },
+   {
+    "name": "reload_start",
+    "value": "519.0s"
+   }
+  ],
+  "proof_t": 520.51
+ },
+ {
+  "card": "C159",
+  "role": "producer",
+  "item": "gating_point",
+  "t_start": 3052.0,
+  "t_end": 3931.0,
+  "level": "19",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "From L19 onward an unskippable-looking full-screen interstitial ad (26-95s) plays after every 'Continue' on the result screen: L19, L20, L21, L22, L23, L24, L25, L26, L27, L28",
+  "fields": [
+   {
+    "name": "first",
+    "value": "30:56 (after L19)"
+   },
+   {
+    "name": "count",
+    "value": "10 in 35 minutes"
+   },
+   {
+    "name": "durations s",
+    "value": "37, 35, 26, 37, 95, 76, 80, 78, 33, 28"
+   }
+  ],
+  "proof_t": 1860.53
+ },
+ {
+  "card": "C160",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 3476.03,
+  "t_end": 3711.53,
+  "level": "27",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Level 27 (pineapple pixel board, gold 2040) played from 3476s to 3711.5s. Tray dipped to 1/5 several times (3632s, 3652s, 3706s) while pigs queued, and the tray was never blocked. By 3711.53s the board is cleared with tray 5/5 and the track empty, but no LEVEL COMPLETED or fail screen is shown before the section ends.",
+  "fields": [
+   {
+    "name": "gold_before",
+    "value": "2040"
+   },
+   {
+    "name": "tray_min_seen",
+    "value": "1/5"
+   },
+   {
+    "name": "queued_ammo_seen",
+    "value": "10, 20, 30, 40, 14, 8, 3, 6, '?' Surprise Pigs"
+   },
+   {
+    "name": "result",
+    "value": "not shown by section end; board empty at 3711.53s"
+   },
+   {
+    "name": "difficulty_label_on_play_screen",
+    "value": "none visible; Very Hard banner seen on menu before Level 27"
+   }
+  ],
+  "proof_t": 3711.53
+ },
+ {
+  "card": "C161",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 1662.52,
+  "t_end": 1664.5,
+  "level": "18",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Main menu after closing Daily Rewards at Level 18: infinite-lives timer (29m 55s) and gold 1680 shown; Play button, Level 18 to 20 on the map, locked icons Level 36 and Level 76 still shown. No ad, offer or shop through 1664.01s.",
+  "fields": [
+   {
+    "name": "lives",
+    "value": "infinity, timer 29m 55s"
+   },
+   {
+    "name": "gold",
+    "value": "1680"
+   },
+   {
+    "name": "locked",
+    "value": "Level 36 map icon, Level 76 Medal Rush"
+   },
+   {
+    "name": "ad_or_offer",
+    "value": "none"
+   }
+  ],
+  "proof_t": 1663.21
+ },
+ {
+  "card": "C162",
+  "role": "game_designer",
+  "item": "feature_first_use",
+  "t_start": 831.5,
+  "t_end": 840.0,
+  "level": "11",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Rating prompt (Google Play review dialog) auto-shown at home after L10; player dismissed",
+  "fields": [
+   {
+    "name": "prompt",
+    "value": "Pixel Flow review stars, Not now/Submit"
+   }
+  ],
+  "proof_t": 833.31
+ },
+ {
+  "card": "C163",
+  "role": "economy_designer",
+  "item": "gating_resource",
+  "t_start": 20.5,
+  "t_end": 76.5,
+  "level": "1",
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Top bar shows lives as a heart with 5 and the label MAX, so lives appear full; no refill timer is visible.",
+  "fields": [
+   {
+    "name": "resource",
+    "value": "lives (heart)"
+   },
+   {
+    "name": "amount",
+    "value": "5"
+   },
+   {
+    "name": "label",
+    "value": "MAX"
+   },
+   {
+    "name": "refill_timer",
+    "value": "not visible"
+   }
+  ],
+  "proof_t": 20.5
+ },
+ {
+  "card": "C164",
+  "role": "producer",
+  "item": "session_break",
+  "t_start": 1884.0,
+  "t_end": 3926.0,
+  "level": "19",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Interstitial ads that the player taps leave the game: Google Play opens (31:24, 33:09, 36:50, 40:36 Chrome/Temu, 45:50, 50:35, 62:25, 65:23); game returns to Loading screen then map",
+  "fields": [
+   {
+    "name": "ads that opened store",
+    "value": "Last Asylum, Block Loop Shooter, Total Battle, Temu, Hero Wars (several)"
+   }
+  ],
+  "proof_t": 1888.53
+ },
+ {
+  "card": "C165",
+  "role": "game_designer",
+  "item": "unlock",
+  "t_start": 1667.0,
+  "t_end": 1678.0,
+  "level": "18",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Super Pig booster at L18 (CLAIM + 'Tap your powerup!' pointer): 'Select a color to shoot with super powers!' - the fourth booster slot (Lv18)",
+  "fields": [
+   {
+    "name": "type",
+    "value": "booster (slot Lv18)"
+   },
+   {
+    "name": "forced",
+    "value": "yes"
+   }
+  ],
+  "proof_t": 1668.03
+ },
+ {
+  "card": "C166",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 3944.52,
+  "t_end": 3947.53,
+  "level": "29",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Shop closes and the main menu returns at Level 29-31 path with Play, Start selected, gold 2120; the menu idles to section end at about 3947.5s with no tutorial or forced tap.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "2120"
+   },
+   {
+    "name": "path",
+    "value": "29, 30, 31"
+   }
+  ],
+  "proof_t": 3947.53
+ },
+ {
+  "card": "C167",
+  "role": "economy_designer",
+  "item": "other",
+  "t_start": 1228.01,
+  "t_end": 1228.52,
+  "level": "14",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Pixel Flow title splash with a Loading indicator at the bottom at 1228.01s and still loading at 1228.52s; the game is reloading after the Level 14 completion popup, so no currency, lives or energy value is visible in this section.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "title splash with Loading"
+   },
+   {
+    "name": "readable_balances",
+    "value": "none"
+   }
+  ],
+  "proof_t": 1228.01
+ },
+ {
+  "card": "C168",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 928.0,
+  "t_end": 1001.0,
+  "level": "12",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L12 win ~73s; purple paw print on yellow; Hand booster intro with forced tap",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~73s"
+   },
+   {
+    "name": "booster",
+    "value": "Hand (pick any pig/item in queue)"
+   }
+  ],
+  "proof_t": 936.01
+ },
+ {
+  "card": "C169",
+  "role": "producer",
+  "item": "other",
+  "t_start": 397.53,
+  "t_end": 398.03,
+  "level": "7",
+  "evidence": "read",
+  "confidence": 0.6,
+  "summary": "Map screen fades in at 397.53s behind a blue overlay after the reload, with the top bar partly visible.",
+  "fields": [],
+  "proof_t": 397.53
+ },
+ {
+  "card": "C170",
+  "role": "level_designer",
+  "item": "other",
+  "t_start": 2222.52,
+  "t_end": 2224.5,
+  "level": "21",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Pixel Flow loading screen returns after the Total Battle ad flow; a black panel slides in at 2222.52s with the logo and 'Loading.' visible, and by 2223.03s and 2224.00s the full loading screen is shown alone. The game is back in view, but the Level 21 reward credit and Level 22 are not yet visible.",
+  "fields": [
+   {
+    "name": "screen",
+    "value": "Pixel Flow loading screen (logo over colored blocks, 'Loading.')"
+   },
+   {
+    "name": "expected_next",
+    "value": "Level 21 reward credit (1800 to 1840) and main menu or Level 22"
+   }
+  ],
+  "proof_t": 2224.0
+ },
+ {
+  "card": "C171",
+  "role": "game_designer",
+  "item": "other",
+  "t_start": 3722.5,
+  "t_end": 3735.0,
+  "level": "27",
+  "evidence": "read",
+  "confidence": 0.8,
+  "summary": "Install ad (Hero Wars-style playable, green Install button) continues after the Level 27 Continue reload; the ad shows a warrior-vs-fighter fight with numbers 90, 22, 12, 100, 66, 18, 3, 2 and 1.",
+  "fields": [
+   {
+    "name": "ad_type",
+    "value": "install playable (Hero Wars style)"
+   },
+   {
+    "name": "cta",
+    "value": "Install button, persistent"
+   },
+   {
+    "name": "skip_control",
+    "value": "small control top-left, visible in later frames"
+   }
+  ],
+  "proof_t": 3728.52
+ },
+ {
+  "card": "C172",
+  "role": "monetization",
+  "item": "offer",
+  "t_start": 1912.0,
+  "t_end": 1916.0,
+  "level": "20",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Small/Medium/Ultra Bundles (USD 9.99 / 19.99 / 34.99) with coin + booster + infinite-lives content",
+  "fields": [
+   {
+    "name": "Small",
+    "value": "9.99: 5000 coins, 4 boosters x1, 2h lives"
+   },
+   {
+    "name": "Medium",
+    "value": "19.99: 10000 coins, 4 boosters x2, 2h lives"
+   },
+   {
+    "name": "Ultra",
+    "value": "34.99: 25000 coins, 4 boosters x5, 6h lives"
+   },
+   {
+    "name": "forced",
+    "value": "no - player scrolled shop"
+   }
+  ],
+  "proof_t": 1912.11
+ },
+ {
+  "card": "C173",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 291.0,
+  "t_end": 331.5,
+  "level": "6",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L6 win ~40s; mushroom pixel art (white/cyan/black)",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~40s"
+   },
+   {
+    "name": "note",
+    "value": "black/white pigs, pig queue 5 slots"
+   }
+  ],
+  "proof_t": 298.63
+ },
+ {
+  "card": "C174",
+  "role": "game_designer",
+  "item": "feature_first_use",
+  "t_start": 1229.0,
+  "t_end": 1234.5,
+  "level": "16",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "OS notification-permission prompt shown at home after L15 (20:29) and L16 (22:57)",
+  "fields": [
+   {
+    "name": "prompt",
+    "value": "Allow Pixel Flow to send you notifications?"
+   }
+  ],
+  "proof_t": 1230.51
+ },
+ {
+  "card": "C175",
+  "role": "level_designer",
+  "item": "level_attempt",
+  "t_start": 1186.0,
+  "t_end": 1225.0,
+  "level": "14",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "L14 win ~39s; Connected Pig intro (pigs linked by a bar move together)",
+  "fields": [
+   {
+    "name": "result",
+    "value": "win"
+   },
+   {
+    "name": "duration",
+    "value": "~39s"
+   },
+   {
+    "name": "new mechanic",
+    "value": "Connected Pig"
+   }
+  ],
+  "proof_t": 1186.03
+ },
+ {
+  "card": "C176",
+  "role": "producer",
+  "item": "key_finding",
+  "t_start": 1644.01,
+  "t_end": null,
+  "level": "17",
+  "evidence": "read",
+  "confidence": 0.7,
+  "summary": "Level 17 board is almost cleared by 1644.01s (only a few pixels left), ammo 5/5 and gold 1640, but no Level 17 Completed popup, reward or reload is visible in frames to 1644.01s; the win is not yet confirmed. The board is empty and the map-style idle screen with a lock icon and 5/5 is shown at 1644.01s.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "1640"
+   },
+   {
+    "name": "board_time_so_far",
+    "value": "about 165s"
+   }
+  ],
+  "proof_t": 1644.01
+ },
+ {
+  "card": "C177",
+  "role": "monetization",
+  "item": "other",
+  "t_start": 506.53,
+  "t_end": 518.52,
+  "level": "8",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Level 8 completes with a 'LEVEL 8 COMPLETED!' popup showing a Rewards panel with 40 gold and a Continue button, shown from about 506.5s. Gold counter reads 1280 until coins fly in (1285 at 518.30s, 1299 at 518.52s, still climbing toward an expected 1320). No ad, offer, or timer on screen.",
+  "fields": [
+   {
+    "name": "reward",
+    "value": "40 gold"
+   },
+   {
+    "name": "gold_before",
+    "value": "1280"
+   },
+   {
+    "name": "gold_expected_after",
+    "value": "1320 (inferred)"
+   },
+   {
+    "name": "continue_button",
+    "value": "visible"
+   }
+  ],
+  "proof_t": 518.52
+ },
+ {
+  "card": "C178",
+  "role": "economy_designer",
+  "item": "balance_reading",
+  "t_start": 3388.01,
+  "t_end": null,
+  "level": "26",
+  "evidence": "read",
+  "confidence": 0.95,
+  "summary": "Gold reads 2000 in the top bar on the Level 26 completion popup, before the 40 reward is added.",
+  "fields": [
+   {
+    "name": "gold",
+    "value": "2000 before reward"
+   }
+  ],
+  "proof_t": 3388.01
+ },
+ {
+  "card": "C179",
+  "role": "economy_designer",
+  "item": "balance_reading",
+  "t_start": 1662.0,
+  "t_end": 3471.0,
+  "level": "28",
+  "evidence": "read",
+  "confidence": 0.9,
+  "summary": "Infinite-lives countdown 29m56s at 27:41 running continuously (ticks also during ads) down to 0m0s at 57:51, then heart returns to 5 MAX",
+  "fields": [
+   {
+    "name": "start",
+    "value": "29m56s @27:41"
+   },
+   {
+    "name": "mid",
+    "value": "11m37s @46:01; 3m32s @54:06"
+   },
+   {
+    "name": "end",
+    "value": "0m0s @57:50 then 5 MAX"
+   }
+  ],
+  "proof_t": 3470.13
+ },
+ {
+  "card": "C180",
+  "role": "producer",
+  "item": "session_break",
+  "t_start": 3027.03,
+  "t_end": 3033.01,
+  "level": "24",
+  "evidence": "read",
+  "confidence": 0.85,
+  "summary": "Hero Wars Google Play listing opens from 3027.03s with Install button; the ad moves to the store page for Hero Wars: Alliance.",
+  "fields": [
+   {
+    "name": "store",
+    "value": "Google Play listing Hero Wars: Alliance"
+   }
+  ],
+  "proof_t": 3027.03
+ }
+]

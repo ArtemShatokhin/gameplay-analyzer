@@ -1,0 +1,45 @@
+card,verdict,note
+C093,wrong,"Frame shows only a grey loading screen with a spinner; no Hero Wars ad or Play Store page is visible."
+C094,supported,
+C095,not_checkable,"Main claim is a 30-min timer duration; frame shows the map with 29m 56s, gold 1680, Level 18, consistent."
+C096,supported,"Playable ad with IQ:100 HUD and no Pixel Flow HUD shown; ad title and advertiser are not shown in this frame."
+C097,not_checkable,"Win and ~236s duration need more than one frame; frame shows the Level 27 pineapple-with-sunglasses board."
+C098,supported,
+C099,supported,"Bottom bar reads Start at 915.61s; the Loading label is claimed for 915.5s, another moment."
+C100,supported,
+C101,not_checkable,"Gold climb 1680 to 1720 is a sequence; frame shows the end value 1720 on the map with Level 19 current."
+C102,supported,
+C103,not_checkable,"+40 is a comparison of two moments; frame shows 1440, hearts 5 MAX, nodes 12-14 and Play, consistent."
+C104,supported,
+C105,not_checkable,"Win and ~73s duration need more than one frame; frame shows the Level 11 yellow/blue bunny-face board."
+C106,supported,"Video ad with the talking cat is shown; Temu is not named in this frame."
+C107,supported,
+C108,supported,
+C109,supported,
+C110,not_checkable,"Countdown across three times is a sequence; frame shows 25m 43s at 1915.52s, consistent."
+C111,supported,
+C112,supported,
+C113,supported,
+C114,supported,
+C115,supported,
+C116,not_checkable,"One free use per unlock is a pattern across four unlocks; frame (Level 21) shows all four boosters with count 1."
+C117,partly,"The fish on the Level 15 board is an orange/white/black striped clownfish in a tank, not a goldfish."
+C118,supported,
+C119,not_checkable,"No coin spend over the hour is a pattern; frame shows the Level 21 completed popup with gold 1800, not contradicting it."
+C120,not_checkable,"Win and ~177s duration need more than one frame; frame shows the Level 24 corgi board with purple UI frame."
+C121,not_checkable,"Board time of ~100s is a duration; frame shows the cleared Level 25 board with no reload."
+C122,not_checkable,"Gold being uncollected cannot be shown on the title Loading screen; gold 2000 and the lives timer are not visible."
+C123,supported,"Install-button video ad with a war-strategy icon is shown; Total Battle is not named in this frame."
+C124,not_checkable,"Win and ~117s duration need more than one frame; frame shows the Level 19 pixel tree board."
+C125,not_checkable,"Unlock cadence and use from L21 are patterns over the hour; frame shows four boosters each with count 1 at Level 21."
+C126,partly,"Hard tag on the purple Level 24 node is shown, but Level 21 (not L23) is the current node above Play."
+C127,supported,
+C128,supported,
+C129,not_checkable,"Win and ~55s duration need more than one frame; frame shows the Level 18 blue/pink/cyan board with a Super Pig effect."
+C130,supported,
+C131,supported,
+C132,partly,"At 2966.03s the frame is a fully black screen with only a green Install button, not an app-store style end card."
+C133,supported,
+C134,not_checkable,"Not playing Level 8 over 408-416s is a sequence; frame shows the map with Level 8, Play, gold 1280 and 5 MAX."
+C135,supported,
+C136,wrong,"At 0:28.6 the frame already shows the home map (Level 1, Play, gold 1000), not the privacy consent, contradicting home at 0:35."

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 424" width="900" height="424" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="62" width="110" height="120" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="55.0" y="98.275" font-size="16" font-weight="bold" text-anchor="middle" fill="#1F2937">Запись</text>
+<text x="55.0" y="118.275" font-size="15" font-weight="normal" text-anchor="middle" fill="#4B5563">mp4, от 1 до</text>
+<text x="55.0" y="137.025" font-size="15" font-weight="normal" text-anchor="middle" fill="#4B5563">4 часов, в</text>
+<text x="55.0" y="155.775" font-size="15" font-weight="normal" text-anchor="middle" fill="#4B5563">S3</text>
+<rect x="135" y="30" width="765" height="185" rx="10" fill="#EAF2FB" stroke="#3B6EA8" stroke-width="1.5"/>
+<text x="147" y="52" font-size="16" font-weight="bold" text-anchor="start" fill="#3B6EA8">Предобработка</text>
+<text x="888" y="52" font-size="14" font-weight="bold" text-anchor="end" fill="#3B6EA8">$0,16 за час · измерено</text>
+<rect x="147" y="55" width="114" height="128" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5"/>
+<text x="204.0" y="98.475" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">Метаданные</text>
+<text x="204.0" y="115.975" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">длина, частота</text>
+<text x="204.0" y="132.225" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">кадров, размер</text>
+<text x="204.0" y="148.475" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">(код)</text>
+<polyline points="261,119 271,119" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="271" y="55" width="114" height="128" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5"/>
+<text x="328.0" y="73.475" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">Ключевые</text>
+<text x="328.0" y="90.975" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">кадры</text>
+<text x="328.0" y="108.475" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">первый и</text>
+<text x="328.0" y="124.725" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">устоявшийся</text>
+<text x="328.0" y="140.975" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">кадр каждой</text>
+<text x="328.0" y="157.225" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">сцены</text>
+<text x="328.0" y="173.475" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">(код)</text>
+<polyline points="385,119 395,119" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="395" y="55" width="114" height="128" rx="8" fill="#D3E4F7" stroke="#3B6EA8" stroke-width="1.5"/>
+<text x="452.0" y="82.225" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">Типы экранов</text>
+<text x="452.0" y="99.725" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">игра, меню,</text>
+<text x="452.0" y="115.975" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">загрузка,</text>
+<text x="452.0" y="132.225" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">реклама,</text>
+<text x="452.0" y="148.475" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">система</text>
+<text x="452.0" y="164.725" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">(Gemini)</text>
+<polyline points="509,119 519,119" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="519" y="55" width="114" height="128" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5"/>
+<text x="576.0" y="73.475" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">Тепловая</text>
+<text x="576.0" y="90.975" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">карта</text>
+<text x="576.0" y="108.475" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">кадры, где</text>
+<text x="576.0" y="124.725" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">меняется</text>
+<text x="576.0" y="140.975" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">обычно</text>
+<text x="576.0" y="157.225" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">неподвижное</text>
+<text x="576.0" y="173.475" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">(код)</text>
+<polyline points="633,119 643,119" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="643" y="55" width="114" height="128" rx="8" fill="#D3E4F7" stroke="#3B6EA8" stroke-width="1.5"/>
+<text x="700.0" y="74.1" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">Части</text>
+<text x="700.0" y="91.6" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">всплески</text>
+<text x="700.0" y="107.85" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">изменений с</text>
+<text x="700.0" y="124.1" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">названием:</text>
+<text x="700.0" y="140.35" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">туториал,</text>
+<text x="700.0" y="156.6" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">оффер…</text>
+<text x="700.0" y="172.85" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">(Gemini)</text>
+<polyline points="757,119 767,119" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="767" y="55" width="114" height="128" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5"/>
+<text x="824.0" y="89.725" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">Кадры для</text>
+<text x="824.0" y="107.225" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">агента</text>
+<text x="824.0" y="124.725" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">около 600 из</text>
+<text x="824.0" y="140.975" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">109 тысяч</text>
+<text x="824.0" y="157.225" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">(код)</text>
+<polyline points="110,122 135,122" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="147" y="205" font-size="13" font-weight="normal" text-anchor="start" fill="#4B5563" font-style="italic">Gemini Decision 1: недорогая модель, читает кадры. Код: OpenCV и PyAV.</text>
+<rect x="0" y="245" width="330" height="175" rx="10" fill="#F1ECFA" stroke="#6B4FA3" stroke-width="1.5"/>
+<text x="12" y="267" font-size="16" font-weight="bold" text-anchor="start" fill="#6B4FA3">Анализ</text>
+<text x="318" y="267" font-size="14" font-weight="bold" text-anchor="end" fill="#6B4FA3">$1,64 за час · измерено</text>
+<rect x="12" y="275" width="306" height="125" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5"/>
+<text x="165.0" y="308.85" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">Агент Claude Sonnet 5.5</text>
+<text x="165.0" y="326.35" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">сам ходит по таймлайну (timeline, look,</text>
+<text x="165.0" y="342.6" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">grab), записывает находки по чек-листу</text>
+<text x="165.0" y="358.85" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">каждой роли с кадром-доказательством,</text>
+<text x="165.0" y="375.1" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">пишет отчёт для роли</text>
+<rect x="350" y="245" width="255" height="175" rx="10" fill="#FDF4E3" stroke="#B7791F" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="362" y="267" font-size="16" font-weight="bold" text-anchor="start" fill="#B7791F">Проверка</text>
+<text x="593" y="267" font-size="14" font-weight="bold" text-anchor="end" fill="#B7791F">по желанию · ≈ $1,86</text>
+<rect x="362" y="275" width="231" height="125" rx="8" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5"/>
+<text x="477.5" y="308.85" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">Claude Sonnet 5.5</text>
+<text x="477.5" y="326.35" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">отдельно по каждой находке:</text>
+<text x="477.5" y="342.6" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">виден ли факт на её кадре?</text>
+<text x="477.5" y="358.85" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">подтверждено, частично,</text>
+<text x="477.5" y="375.1" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">неверно, не проверить</text>
+<rect x="625" y="270" width="120" height="135" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="685.0" y="308.225" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">PostgreSQL и</text>
+<text x="685.0" y="325.725" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">S3</text>
+<text x="685.0" y="343.225" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">находки,</text>
+<text x="685.0" y="359.475" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">отчёты, кадры,</text>
+<text x="685.0" y="375.725" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">стоимость</text>
+<rect x="765" y="270" width="135" height="135" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="832.5" y="316.975" font-size="14" font-weight="bold" text-anchor="middle" fill="#1F2937">Аналитик</text>
+<text x="832.5" y="334.475" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">видео, находки с</text>
+<text x="832.5" y="350.725" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">кадрами, отчёты,</text>
+<text x="832.5" y="366.975" font-size="13" font-weight="normal" text-anchor="middle" fill="#4B5563">чат</text>
+<polyline points="840,215 840,232 165,232 165,245" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#head)"/>
+<polyline points="330,335 350,335" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#head)"/>
+<polyline points="605,335 625,335" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#head)"/>
+<polyline points="745,335 765,335" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#head)"/>
+</svg>

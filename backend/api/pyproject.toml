@@ -1,0 +1,26 @@
+[project]
+name = "gameplay-api"
+version = "0.1.0"
+description = "FastAPI app: uploads, jobs, results, frames, plugins"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gameplay-core",
+    "gameplay-media",
+    "gameplay-db",
+    "gameplay-pipeline",
+    "gameplay-chat",
+    "langgraph-checkpoint-postgres>=3.2",
+    "psycopg-pool>=3.3",
+    "fastapi>=0.166",
+    "httpx>=0.29",  # the pre-upload script (upload_recordings.py)
+    "uvicorn>=0.56",
+    "python-multipart>=0.0.34",
+    "pyjwt[crypto]>=2.15.1",
+]
+
+[build-system]
+requires = ["hatchling>=1.33"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gameplay_api"]

@@ -1,0 +1,20 @@
+[project]
+name = "gameplay-ingest"
+version = "0.1.0"
+description = "Ingest step: probe the stored recording"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gameplay-core",
+    "gameplay-media",
+]
+
+[build-system]
+requires = ["hatchling>=1.33"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gameplay_ingest"]
+
+[project.entry-points."gameplay_analyzer.steps"]
+"ingest.pyav" = "gameplay_ingest.pyav:PyAVIngest"
+"ingest.stub" = "gameplay_ingest.stub:StubIngest"

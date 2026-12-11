@@ -1,0 +1,19 @@
+[project]
+name = "gameplay-db"
+version = "0.1.0"
+description = "Postgres tables, migrations, repositories and the S3 object store"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gameplay-core",
+    "sqlalchemy>=2.1",
+    "alembic>=1.20",
+    "psycopg[binary]>=3.3",
+    "boto3>=1.44",
+]
+
+[build-system]
+requires = ["hatchling>=1.33"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gameplay_db"]

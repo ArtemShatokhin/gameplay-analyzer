@@ -1,0 +1,14 @@
+// The hosted frontend (deploy/AGENTS.md, "Hosting for reviewers"). Build the UI first (npm run build in frontend/),
+// then: npx wrangler deploy --var API_ORIGIN:https://<the API on Railway>
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "gameplay-analyzer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-10", // the day it was written, as Cloudflare's compatibility dates page says
+  "assets": {
+    "directory": "../../frontend/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application", // the UI's routes get index.html
+    "run_worker_first": ["/api/*"] // only the API calls reach src/index.js
+  }
+}

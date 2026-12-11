@@ -1,0 +1,1139 @@
+/* Run page: the recording and its timeline on the left; the chosen tab's panel on the right, held in view while the
+   page scrolls. The expanded chat grows the right column leftwards to the navigation, and the left column folds
+   away under it. */
+.run-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(380px, 1fr);
+  grid-template-areas: "main side";
+  gap: 14px;
+  align-items: start;
+  transition:
+    grid-template-columns 260ms var(--ease),
+    column-gap 260ms var(--ease);
+}
+.run-grid.wide {
+  grid-template-columns: minmax(0, 0fr) minmax(380px, 1fr);
+  column-gap: 0;
+}
+.run-grid.wide .run-main {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+/* Expanded, the chat ends the page at the window's foot: no room left under it to scroll to. */
+.page:has(> .run-grid.wide) {
+  padding-bottom: 0;
+}
+.run-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.run-side {
+  grid-area: side;
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 28px);
+  min-width: 0;
+}
+.run-side > .panel {
+  min-height: 0;
+}
+.run-side .panel-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Player. */
+.player {
+  overflow: hidden;
+  padding: 8px;
+}
+/* One cell exactly the box's size: with an auto row, a tall (portrait) recording at full width set the row's height
+   and was cropped instead of letterboxed. */
+.screen {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: min(52vh, 560px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0d0e10;
+}
+.screen video,
+.screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.screen-note {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: #e7e9ec;
+  background: rgb(13 14 16 / 0.72);
+  backdrop-filter: blur(6px);
+}
+.screen-time {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font: 500 0.75rem/1 var(--mono);
+  color: #f4f5f6;
+  background: rgb(13 14 16 / 0.72);
+}
+.screen-time::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.player-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 2px 0;
+}
+.step-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Timeline card: the legend and the run's cost over the chart. */
+.track-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px;
+}
+.track-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--c);
+}
+.swatch.tally {
+  width: 4px;
+  height: 11px;
+  border-radius: 2px 2px 0 0;
+  background: var(--text-2);
+}
+/* A row of ticks, like the parts lane. */
+.swatch.ticks {
+  width: 10px;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--text-2) 0 2px, transparent 2px 4px);
+}
+.track-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.track-facts {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  font-size: 0.75rem;
+}
+.track-facts div {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.track-facts dt {
+  color: var(--muted);
+}
+.track-facts dd {
+  margin: 0;
+  font: 500 0.8125rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sec-gameplay {
+  --c: var(--sec-gameplay);
+  --on-c: #f4f5f6;
+}
+.sec-menu {
+  --c: var(--sec-menu);
+  --on-c: #fff;
+}
+.sec-loading {
+  --c: var(--sec-loading);
+  --on-c: var(--ink);
+}
+.sec-ad {
+  --c: var(--sec-ad);
+  --on-c: var(--ink);
+}
+.sec-system {
+  --c: var(--sec-system);
+  --on-c: var(--ink);
+}
+.sec-other {
+  --c: var(--sec-other);
+  --on-c: var(--ink);
+}
+
+/* Timeline: findings per stretch as bars over the section band, the playhead through both, the time axis below. */
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  touch-action: none;
+}
+.track-inner {
+  position: relative;
+}
+.plot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bars {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+.bars.live {
+  cursor: pointer;
+}
+.bar {
+  position: absolute;
+  bottom: 0;
+  min-height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--text-2);
+  transition: background-color 160ms var(--ease);
+}
+.bar.hover {
+  background: var(--ink);
+}
+.bar.on {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.band {
+  position: relative;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--well);
+  cursor: pointer;
+}
+.band:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--c);
+}
+.seg span {
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--on-c);
+}
+.parts {
+  position: relative;
+  height: 14px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 1px;
+  background: var(--text-2);
+}
+.tick.hover {
+  background: var(--ink);
+}
+/* The whole recording while zoomed in: the window is outlined, the rest faded. */
+.overview {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--well);
+  cursor: pointer;
+  touch-action: none;
+}
+.overview-window {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1.5px var(--ink),
+    0 0 0 100vw rgb(255 255 255 / 0.6);
+  cursor: grab;
+}
+.overview-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.playhead,
+.hover-line {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.playhead::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.hover-line {
+  width: 1px;
+  margin-left: 0;
+  background: rgb(20 22 26 / 0.35);
+}
+.axis {
+  position: relative;
+  height: 22px;
+}
+.axis span {
+  position: absolute;
+  top: 6px;
+  font: 500 10px/1 var(--mono);
+  color: var(--muted);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.axis span.start {
+  transform: none;
+}
+.axis span.end {
+  transform: translateX(-100%);
+}
+/* Placed by its centre, kept inside the track. */
+.tl-tip {
+  --half: 120px;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: calc(var(--half) * 2);
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  background: var(--raised);
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.tl-tip img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--well);
+}
+.tl-tip .row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+.tip-findings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 2px;
+  list-style: none;
+  color: var(--text-2);
+}
+.tip-findings li {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.sections-list {
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.sections-list summary {
+  cursor: pointer;
+  color: var(--muted);
+  width: max-content;
+}
+.sections-list ol {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sections-list li {
+  display: contents;
+}
+
+/* Side panel. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+.panel-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 14px 14px 18px;
+}
+.role-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.role-group > h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.item-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.item-group > h4 {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Finding card. The selected one wears the accent outline, as the reference's focused queue card. */
+.finding {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--r-well);
+  background: var(--raised);
+  box-shadow: var(--shadow-control);
+  cursor: pointer;
+  transition: box-shadow 200ms var(--ease);
+}
+.finding:hover {
+  box-shadow:
+    var(--shadow-control),
+    0 0 0 1px var(--hairline-strong);
+}
+.finding[aria-current="true"] {
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 6px rgb(197 222 80 / 0.55),
+    var(--shadow-control);
+}
+.thumb {
+  position: relative;
+  align-self: start;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: var(--well);
+  cursor: zoom-in;
+}
+.thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.finding-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.finding-summary {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.time-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 6px;
+  font: 500 0.75rem/1 var(--mono);
+  color: var(--ink);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  cursor: pointer;
+}
+.time-link:hover {
+  background: var(--accent-wash);
+}
+.fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 12px;
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+}
+.fields div {
+  display: contents;
+}
+.fields dt {
+  color: var(--muted);
+}
+.fields dd {
+  margin: 0;
+}
+.note {
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.flag {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.flag svg {
+  flex: none;
+  margin-top: 3px;
+}
+.flag.wrong svg,
+.flag.wrong b {
+  color: var(--bad-text);
+}
+.flag.partly svg,
+.flag.partly b {
+  color: var(--warn-text);
+}
+
+/* Roles. */
+.report {
+  padding: 4px 16px 14px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.report h1,
+.report h2,
+.report h3,
+.report h4 {
+  margin: 16px 0 6px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.report h1 {
+  font-size: 1rem;
+}
+.report p,
+.report ul,
+.report ol {
+  margin: 0 0 8px;
+}
+.report ul,
+.report ol {
+  padding-left: 18px;
+}
+.report li + li {
+  margin-top: 4px;
+}
+.report strong {
+  font-weight: 650;
+}
+.report .time-link {
+  margin: 0 1px;
+  padding: 2px 5px;
+  vertical-align: 0.05em;
+}
+.table-scroll {
+  margin: 6px 0 12px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.report table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.report th {
+  padding: 8px 10px;
+  text-align: left;
+  font: 500 0.6875rem/1.2 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.report td {
+  padding: 7px 10px;
+  border-top: 1px solid var(--hairline);
+  vertical-align: top;
+}
+.coverage {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.coverage > li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 2px;
+  border-top: 1px solid var(--hairline);
+}
+.coverage .item-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 550;
+}
+.coverage .gap {
+  font-weight: 400;
+  color: var(--muted);
+}
+.coverage .line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+
+/* Steps. */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+}
+.step {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: var(--r-well);
+  background: var(--raised);
+  box-shadow: var(--shadow-control);
+}
+.step.pending {
+  background: var(--well);
+  box-shadow: none;
+}
+.step .name {
+  font-weight: 550;
+}
+.step .facts {
+  grid-column: 2 / 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font: 400 0.75rem/1.4 var(--mono);
+  color: var(--muted);
+}
+.step .step-error {
+  grid-column: 2 / 4;
+  font-size: 0.8125rem;
+  color: var(--bad-text);
+  overflow-wrap: anywhere;
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step .step-desc {
+  grid-column: 2 / 4;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.step-progress {
+  grid-column: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+}
+.step-progress p {
+  margin: 0;
+}
+
+/* What a finished step produced, by kind. */
+.outputs {
+  grid-column: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.output-line {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.output-counts,
+.output-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+.output-list {
+  flex-direction: column;
+}
+.output-counts li,
+.output-list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.output-counts .num {
+  font-family: var(--mono);
+  color: var(--muted);
+}
+.verdict-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+/* One row, as many as fit (FrameStrip measures the row); nothing scrolls sideways. */
+.frame-strip {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+.frame-strip li {
+  flex: none;
+}
+.frame-strip button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 400 0.6875rem/1 var(--mono);
+  color: var(--muted);
+}
+.frame-strip img {
+  display: block;
+  width: auto;
+  height: 72px;
+  border-radius: 6px;
+  background: var(--well);
+}
+.frame-strip button:hover img,
+.frame-strip button:focus-visible img {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+/* The sections over the recording's length; a 2px gap of the step's surface keeps neighbours apart. */
+.section-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--well);
+  overflow: hidden;
+}
+.section-bar span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  border-right: 2px solid var(--raised);
+  background: var(--c);
+}
+.section-bar .sec-loading {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--c);
+  border-radius: 3px;
+}
+
+/* The agent's actions in a step, newest first. */
+.activity {
+  grid-column: 2 / 4;
+  margin-top: 6px;
+}
+.activity summary {
+  cursor: pointer;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+.activity-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 10px;
+}
+.activity-list .mono {
+  padding-top: 2px;
+  font-size: 0.6875rem;
+}
+.activity-list .detail {
+  grid-column: 2;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.activity-list li.failed .said {
+  color: var(--bad-text);
+}
+
+/* Frame viewer. */
+.frame-dialog {
+  max-width: min(1100px, 92vw);
+  padding: 10px;
+}
+.frame-dialog img {
+  max-height: 78vh;
+  border-radius: 10px;
+  background: #0d0e10;
+}
+.frame-dialog .bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4px 2px;
+}
+
+/* Chat: the fourth view. It grows with the conversation up to the window's height, then the conversation scrolls and
+   the question box stays at its foot. Expanded, it keeps the conversation to a reading width. */
+.chat {
+  max-height: calc(100vh - 28px);
+}
+/* Down to the window's foot from its top on screen (--top, set in Chat.tsx), with the page's 14 px margin. */
+.run-side > .chat {
+  height: calc(100vh - var(--top, 14px) - 14px);
+}
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.chat-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.chat-head .select {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 340px;
+}
+.chat-cost {
+  font-size: 0.75rem;
+}
+.chat-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.chat.wide .chat-log,
+.chat.wide .composer {
+  padding-inline: max(14px, calc((100% - 75ch) / 2));
+}
+.chat-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  overflow-y: auto;
+}
+/* Example questions on an empty conversation: whole-width rows at its foot, right above the box they fill. */
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+.example {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 10px;
+  font: 400 0.875rem/1.4 var(--sans);
+  text-align: left;
+  color: var(--text-2);
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+.example > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.example svg {
+  flex: none;
+  color: var(--muted);
+  transition:
+    color 160ms var(--ease),
+    transform 160ms var(--ease);
+}
+.example:hover,
+.example:focus-visible {
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px var(--hairline-strong),
+    var(--shadow-control);
+}
+.example:hover svg,
+.example:focus-visible svg {
+  color: var(--ink);
+  transform: translateX(2px);
+}
+.msg.user {
+  align-self: flex-end;
+  max-width: 85%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--ink);
+  color: var(--raised);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.answer-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.report.answer {
+  padding: 0;
+}
+.report.answer > :last-child {
+  margin-bottom: 0;
+}
+.chat-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--hairline-strong);
+  font-size: 0.8125rem;
+  color: var(--text-2);
+}
+.chat-tool .detail {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.chat-frame {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.chat-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 8px;
+  background: var(--well);
+}
+.chat-wait {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--hairline);
+}
+.composer textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+  resize: vertical;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 1180px) {
+  .run-grid,
+  .run-grid.wide {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "main"
+      "side";
+  }
+  /* One column: expanded, the chat simply comes up to the top. */
+  .run-grid.wide .run-main {
+    display: none;
+  }
+  .run-side {
+    position: static;
+    max-height: none;
+  }
+  .chat {
+    max-height: 85vh;
+  }
+  /* Under the recording the chat starts below the fold, so it keeps a height of its own; expanded, it is at the top
+     and reaches the foot. */
+  .run-grid:not(.wide) .run-side > .chat {
+    height: 85vh;
+  }
+}
+@media (max-width: 560px) {
+  .finding {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .screen {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}

@@ -1,0 +1,45 @@
+card,verdict,note
+C049,supported,"Bundles section shows Small/Medium/Ultra contents and prices as stated; No Ads items are off-screen in this frame"
+C050,supported,
+C051,supported,"Gold 1573 mid-animation with coins flying; settled value is another moment"
+C052,supported,
+C053,not_checkable,"Main claim is a sequence (reward never collected, ad chain of ~37s); frame shows only the black ad start with sound and skip controls"
+C054,partly,"The 80 button is a watch-video (clapperboard) x2 option, not a second reward chest"
+C055,supported,
+C056,supported,
+C057,not_checkable,"Pattern over the whole hour; frame shows one Pixel Flow loading screen"
+C058,not_checkable,"Quit sequence (Surprise Pig intro, Settings, Return Home) cannot be shown in one frame; frame shows the loading splash after leaving the level"
+C059,supported,"Last Asylum ad with Install button visible; duration and trigger are other moments"
+C060,supported,
+C061,supported,"Level 7 three-colour board, 5/5 and booster bar with 1 usable + 3 locked slots match; win and duration are other moments"
+C062,supported,
+C063,supported,
+C064,supported,"Streak rewards x1 booster/300/6h at 8/15/23 match; Day 1 tile is still hidden here and the locked-feature teasers are not in this frame"
+C065,supported,"Hard tag visible on L24; first-try wins are other moments"
+C066,supported,
+C067,supported,
+C068,partly,"Lives show infinite 25m 43s, not 5 (MAX)"
+C069,supported,"Level 13 avocado board and 10/20 pigs match; win and duration are other moments"
+C070,partly,"The 80 button shows a video clapperboard icon and x2 (watch-ad doubler), not a purple box; its nature is visible"
+C071,supported,
+C072,partly,"The popup shows the 80 x2 watch-video button, a rewarded-ad offer, so 'no ad or offer visible' is wrong"
+C073,supported,"Pink/cyan/green puzzle-piece board matches; level number in HUD is cut off; win and duration are other moments"
+C074,partly,"No loading bar on screen, only the word 'Loading.' at the bottom"
+C075,supported,
+C076,supported,"Hero Wars ad with Install button; duration and ad count are other moments"
+C077,partly,"The 80 button shows a video clapperboard icon and x2 (watch-ad doubler), not a purple box; it is visibly an ad option"
+C078,supported,
+C079,supported,"Frame matches the 31:50 reading of 1760; other readings are other moments"
+C080,supported,
+C081,supported,"Medal Rush L76 toast on the shop screen matches; other toasts are other moments"
+C082,partly,"The 80 button shows a video clapperboard icon and x2 (watch-ad doubler), not a purple box; its nature is visible"
+C083,supported,"Level 27 pineapple board, gold 2040, 5/5 match; board time is another moment"
+C084,not_checkable,"Claim covers the whole 65 minutes; frame shows 5 MAX lives and 2120 gold without contradiction"
+C085,supported,
+C086,partly,"HUD behind the popup reads Level 8, not Level 7"
+C087,supported,
+C088,partly,"Top-left icon is the Level 71 milestone, not Fire Quest"
+C089,supported,
+C090,supported,
+C091,supported,
+C092,partly,"No loading bar on screen, only the word 'Loading.' at the bottom"

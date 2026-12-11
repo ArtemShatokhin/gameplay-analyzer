@@ -1,0 +1,49 @@
+card,verdict,note
+C001,supported,
+C002,partly,"Frame shows the splash with a 'Loading' label only, no loading bar."
+C003,partly,"Second button shows a clapperboard (video) icon with 80 coins x2, not a bundle icon."
+C004,not_checkable,"Core loop is a sequence and the meta covers other screens; the Level 1 board, 4/5 and 5 slots do not contradict it."
+C005,supported,
+C006,supported,No Ads Bundle is not in this frame; Small/Medium 2h and Ultra 6h match.
+C007,supported,
+C008,supported,
+C009,supported,
+C010,supported,
+C011,partly,"The pointer is on the third (Shuffle) button, not the bottom-left powerup button."
+C012,supported,Price is hidden behind flying coins in this frame.
+C013,partly,"Loading bar is still on screen and the menu only faintly visible behind it, not 'after the loading bar'."
+C014,supported,
+C015,supported,
+C016,partly,"The 80 button carries a clapperboard (video) icon with x2, not a gem-style icon."
+C017,supported,
+C018,supported,
+C019,supported,
+C020,wrong,"Frame is black; no home map, Level 29, lives or 2120 coins visible."
+C021,supported,
+C022,not_checkable,Unlock schedule across levels cannot be shown by one frame; Daily Rewards screen does not contradict it.
+C023,supported,
+C024,supported,
+C025,partly,"Second button shows a clapperboard (video) icon with 80 coins x2, not a bundle icon."
+C026,supported,
+C027,partly,"Logo reads LAST ASYLUM, not Lost Asylum."
+C028,supported,
+C029,partly,"Second button icon is a clapperboard (video) icon with x2, not a purple box."
+C030,supported,
+C031,supported,
+C032,partly,"The 80 option shows a clapperboard (video) icon with x2, not a purple box."
+C033,partly,"A NO ADS offer button is visible on the map, contradicting 'no offer visible'."
+C034,partly,"Frame clearly reads LEVEL 18; no Level 14 milestone is shown."
+C035,supported,
+C036,supported,
+C037,wrong,"Frame shows Level 2 gameplay at 3/5 with no 'Five piggies' message or Tap to Continue."
+C038,not_checkable,Win and ~38s duration cannot be shown by one frame; the Level 4 three-colour concentric board matches.
+C039,not_checkable,"Pace over 65 minutes cannot be shown by one frame; Level 28 completed screen does not contradict it."
+C040,not_checkable,Completion timeline cannot be shown by one frame; Level 28 completed at 64:59 matches.
+C041,supported,
+C042,partly,"A touch indicator is on the Continue button at 1227.50s, so the player is tapping it."
+C043,supported,
+C044,partly,"Board is fully empty (no pixels remain, only a dot on the conveyor), and 6/6 is the tray counter, not ammo."
+C045,not_checkable,Win and ~173s duration cannot be shown by one frame; the Level 23 concentric board matches.
+C046,supported,
+C047,supported,
+C048,supported,

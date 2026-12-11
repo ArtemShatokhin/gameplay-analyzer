@@ -1,0 +1,12 @@
+{
+  "name": "gameplay-analyzer-worker",
+  "private": true,
+  "description": "The hosted frontend on Cloudflare: the built UI plus /api/* passed on to the API (deploy/AGENTS.md)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

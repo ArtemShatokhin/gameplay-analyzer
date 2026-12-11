@@ -1,0 +1,31 @@
+[project]
+name = "gameplay-worker"
+version = "0.1.0"
+description = "Claims queued jobs and runs the job graph"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gameplay-core",
+    "gameplay-db",
+    "gameplay-pipeline",
+    "langgraph-checkpoint-postgres>=3.2",
+    "psycopg-pool>=3.3",
+    # The plugins this worker can run. Adding a plugin to the deployment = adding its package here.
+    "gameplay-ingest",
+    "gameplay-sampling",
+    "gameplay-first-pass",
+    "gameplay-heatmap",
+    "gameplay-segments",
+    "gameplay-default-set",
+    "gameplay-analysis",
+    "gameplay-proof-check",
+]
+
+[dependency-groups]
+dev = ["gameplay-media"]
+
+[build-system]
+requires = ["hatchling>=1.33"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gameplay_worker"]

@@ -1,0 +1,521 @@
+/* Design tokens. Colours were sampled from a reference dashboard; the section colours passed the dataviz palette
+   validator (all pairs, light surface). */
+:root {
+  color-scheme: light;
+
+  --ground: #e2e5ea;
+  --panel: rgb(255 255 255 / 0.42);
+  --surface: #f7f8f8;
+  --well: #eff0f2;
+  --raised: #fdfdfd;
+  --ink: #141517;
+  --text: #141517;
+  --text-2: #464b53;
+  --muted: #646973;
+  --hairline: rgb(20 22 26 / 0.08);
+  --hairline-strong: rgb(20 22 26 / 0.14);
+
+  --accent: #c5de50;
+  --accent-wash: #eef6c8;
+
+  --bad: #d4483b;
+  --bad-text: #a8291f;
+  --bad-wash: #f8e2de;
+  --ok: #2f9e5b;
+  --ok-text: #1d6e3e;
+  --ok-wash: #def0e4;
+  --warn: #c98a14;
+  --warn-text: #7f5300;
+  --warn-wash: #f5ead0;
+
+  --sec-gameplay: #2a2d33;
+  --sec-menu: #257de0;
+  --sec-ad: #f47230;
+  --sec-system: #00b894;
+  --sec-loading: #b4bac3;
+  --sec-other: #8a9099;
+
+  --sans: "Geist Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono Variable", "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --r-card: 16px;
+  --r-well: 12px;
+  --r-small: 8px;
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(16 20 28 / 0.05), 0 14px 32px -16px rgb(16 20 28 / 0.24);
+  --shadow-control:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(16 20 28 / 0.08), 0 4px 10px -6px rgb(16 20 28 / 0.18);
+  --shadow-float: 0 2px 6px rgb(16 20 28 / 0.08), 0 22px 48px -20px rgb(16 20 28 / 0.4);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  font: 400 0.875rem/1.5 var(--sans);
+  color: var(--text);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 70% -10%, rgb(255 255 255 / 0.55), transparent 60%), var(--ground);
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Browser surfaces carry the palette too. */
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+input,
+textarea {
+  caret-color: var(--ink);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(20 22 26 / 0.22) transparent;
+}
+
+/* Charles Liu's typography rules. */
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+sup {
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  top: -0.5em;
+}
+abbr {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.prose {
+  hyphens: auto;
+}
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+/* Trim labels to cap height so they sit truly centred. Flex children are blockified, so the trim applies. */
+.btn > span,
+.tab > span,
+.tab::after,
+.chip > span,
+.pill > span,
+.kbd {
+  text-box: trim-both cap alphabetic;
+}
+/* File names truncate in the middle: the head takes the ellipsis, the tail and extension stay visible. */
+.fname {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.fname-head {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fname-tail {
+  flex-shrink: 0;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.label {
+  font: 500 0.6875rem/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.muted {
+  color: var(--muted);
+}
+.error-text {
+  color: var(--bad-text);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Cards. Elevation is declared once: a shadow, no border. */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 16px 18px 0;
+}
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.well {
+  background: var(--well);
+  border-radius: var(--r-well);
+}
+
+/* Buttons: near-black pill for the one primary action, frosted pill for the rest. */
+.btn {
+  --h: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--h);
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  font: 500 0.8125rem/1.2 var(--sans);
+  color: var(--text);
+  background: var(--raised);
+  box-shadow: var(--shadow-control);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease),
+    box-shadow 160ms var(--ease),
+    transform 160ms var(--ease);
+}
+.btn:hover {
+  background: #fff;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+.btn.primary {
+  color: #f4f5f6;
+  background: linear-gradient(180deg, #2a2c30, var(--ink));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 1px 2px rgb(16 20 28 / 0.2),
+    0 8px 18px -8px rgb(16 20 28 / 0.5);
+}
+.btn.primary:hover {
+  background: linear-gradient(180deg, #34363b, #1b1c1f);
+}
+.btn.ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+.btn.ghost:hover {
+  background: rgb(255 255 255 / 0.6);
+}
+/* A destructive action: deleting. */
+.btn.danger {
+  color: #fff;
+  background: var(--bad);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 1px 2px rgb(16 20 28 / 0.2);
+}
+.btn.danger:hover {
+  background: var(--bad-text);
+}
+/* No chrome until hovered: a row's menu button. */
+.btn.bare {
+  color: var(--text-2);
+  background: transparent;
+  box-shadow: none;
+}
+.btn.bare:hover,
+.btn.bare[aria-expanded="true"] {
+  color: var(--text);
+  background: var(--well);
+}
+.btn.small {
+  --h: 28px;
+  padding: 0 11px;
+  font-size: 0.75rem;
+}
+.btn.icon {
+  width: var(--h);
+  padding: 0;
+}
+.btn svg {
+  flex-shrink: 0;
+}
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 5px;
+  border-radius: 5px;
+  font: 500 0.6875rem/1 var(--mono);
+  color: var(--muted);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.btn.primary .kbd {
+  color: #d9dbde;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: none;
+}
+
+/* Segmented tabs. Each tab reserves its bold width so selecting one never shifts the row. */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(20 22 26 / 0.06);
+  box-shadow: inset 0 1px 2px rgb(16 20 28 / 0.06);
+}
+.tab {
+  display: inline-grid;
+  place-items: center;
+  min-height: 28px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  font: 500 0.8125rem/1.2 var(--sans);
+  color: var(--text-2);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+.tab > span,
+.tab::after {
+  grid-area: 1 / 1;
+}
+.tab::after {
+  content: attr(data-text);
+  font-weight: 650;
+  visibility: hidden;
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab[aria-selected="true"],
+.tab[aria-current="page"] {
+  color: var(--text);
+  background: var(--raised);
+  box-shadow: var(--shadow-control);
+}
+.tab[aria-selected="true"] > span,
+.tab[aria-current="page"] > span {
+  font-weight: 650;
+}
+.tab .count {
+  margin-left: 6px;
+  font: 500 0.6875rem/1 var(--mono);
+  color: var(--muted);
+}
+
+/* Chips: filters and small statuses. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  font: 500 0.75rem/1.2 var(--sans);
+  color: var(--text-2);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+.chip:hover {
+  background: rgb(255 255 255 / 0.7);
+}
+.chip[aria-pressed="true"],
+.chip[aria-current="page"] {
+  color: var(--ink);
+  background: var(--raised);
+  box-shadow: var(--shadow-control);
+}
+.chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.chip .n {
+  font: 500 0.6875rem/1 var(--mono);
+  color: var(--muted);
+}
+
+/* Status pills: a dot and a word, never colour alone. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font: 500 0.75rem/1.2 var(--sans);
+  color: var(--text-2);
+  background: var(--well);
+  white-space: nowrap;
+}
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sec-loading);
+}
+.pill.succeeded::before {
+  background: var(--ok);
+}
+.pill.running::before,
+.pill.queued::before {
+  background: var(--ink);
+}
+.pill.running::before {
+  animation: pulse 1.6s var(--ease) infinite;
+}
+.pill.failed,
+.pill.budget {
+  color: var(--bad-text);
+  background: var(--bad-wash);
+}
+.pill.failed::before,
+.pill.budget::before {
+  background: var(--bad);
+}
+.pill.needs {
+  color: var(--ink);
+  background: var(--accent);
+}
+.pill.needs::before {
+  background: var(--ink);
+}
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font: 600 0.6875rem/1 var(--mono);
+  color: var(--ink);
+  background: var(--accent);
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Inputs. */
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  color: var(--muted);
+}
+.field:focus-within {
+  box-shadow:
+    inset 0 0 0 1px var(--ink),
+    0 0 0 3px rgb(197 222 80 / 0.45);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+}
+.field input::placeholder {
+  color: var(--muted);
+}
+
+/* Loading skeletons in place of content. */
+.skeleton {
+  border-radius: var(--r-small);
+  background: linear-gradient(90deg, var(--well) 0%, #f6f7f8 50%, var(--well) 100%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

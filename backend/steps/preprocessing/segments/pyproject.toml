@@ -1,0 +1,23 @@
+[project]
+name = "gameplay-segments"
+version = "0.1.0"
+description = "Segments step: heatmap bursts named by a model and joined into the parts of each section"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gameplay-core",
+    "gameplay-media",
+    "gameplay-agent-kit",
+    "numpy>=2",
+    "scikit-image>=0.26",
+]
+
+[build-system]
+requires = ["hatchling>=1.33"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gameplay_segments"]
+
+[project.entry-points."gameplay_analyzer.steps"]
+"segments.gemini" = "gameplay_segments.gemini:GeminiSegments"
+"segments.stub" = "gameplay_segments.stub:StubSegments"
